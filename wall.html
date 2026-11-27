@@ -4,12 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tủ Kỷ Niệm Chương - Triathlon Lục Nam</title>
+    <link rel="icon" type="image/png" href="avatars/TRILN.png">
+    <link rel="apple-touch-icon" href="avatars/TRILN.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Triathlon Lục Nam">
+    <link rel="manifest" href="manifest.json">
     
     <!-- Thư viện biểu tượng FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- File CSS chuẩn hóa giao diện tủ wall -->
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/wall.css">
+    <link id="dynamic-theme-css" rel="stylesheet" href="">
 </head>
 <body>
 
@@ -22,7 +30,7 @@
             <a href="member.html" class="back-btn">←</a>
             
             <!-- Nút đổi hình nền tủ -->
-            <button id="change-bg-btn" class="change-bg-btn" title="Đổi hình nền tủ">
+            <button type="button" id="change-bg-btn" class="change-bg-btn" title="Đổi hình nền tủ">
                 <i class="fa-solid fa-image"></i>
             </button>
 
@@ -35,8 +43,8 @@
                 <i class="fa-solid fa-shield-halved"></i>
                 <span>ADMIN</span>
             </a>
-            <a href="profile.html" class="nav-item active">
-                <i class="fa-solid fa-medal"></i>
+            <a href="profile.html" class="nav-item">
+                <i class="fa-solid fa-id-badge"></i>
                 <span>Tường</span>
             </a>
             <a href="member.html" class="nav-item">
@@ -46,8 +54,8 @@
             <a href="ranking.html" class="nav-item">
                 <i class="fa-solid fa-trophy"></i>
                 <span>Xếp hạng</span>
-            </a>  
-            <a href="wall.html" class="nav-item">
+            </a>
+            <a href="wall.html" class="nav-item active">
                 <i class="fa-solid fa-medal"></i>
                 <span>Thành tích</span>
             </a>
@@ -62,6 +70,22 @@
     <!-- Các tập lệnh JavaScript xử lý logic -->
     <script src="js/api.js"></script>
     <script src="js/wall.js" defer></script>
+    <script>
+        function loadThemeCss(themeName) {
+            let themeLink = document.getElementById('dynamic-theme-css');
+            if (!themeLink) {
+                themeLink = document.createElement('link');
+                themeLink.id = 'dynamic-theme-css';
+                themeLink.rel = 'stylesheet';
+                document.head.appendChild(themeLink);
+            }
+            themeLink.href = (!themeName || themeName === 'default') ? '' : `css/theme/${themeName}.css`;
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem('app_theme');
+            if (savedTheme) loadThemeCss(savedTheme);
+        });
+    </script>
 
 </body>
 </html>
