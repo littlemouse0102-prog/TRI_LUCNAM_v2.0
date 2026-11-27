@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Admin Portal - TRIATHLON LỤC NAM</title>
+    <link rel="icon" type="image/png" href="avatars/TRILN.png">
+    <link rel="apple-touch-icon" href="avatars/TRILN.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Triathlon Lục Nam">
+    <link rel="manifest" href="manifest.json">
     
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +32,7 @@
         <!-- HEADER CỐ ĐỊNH -->
         <header class="app-header">
             <div class="header-left">
-                <img src="avatars/TRILN.png" alt="Logo" class="mini-logo" onerror="this.src='avatars/default.jpg'">
+                <img src="avatars/TRILN.png" alt="Logo" class="mini-logo" onerror="this.onerror=null;this.src='avatars/default.png'">
                 <span class="brand-name">TRIATHLON LỤC NAM</span>
             </div>
         </header>
@@ -34,7 +41,7 @@
         <main class="app-content">
             
             <div class="admin-card">
-                <img src="https://ui-avatars.com/api/?name=Admin&background=0F5132&color=fff&rounded=true" alt="Admin Profile" class="admin-card-avatar" id="adminCardAvatar">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=0F5132&color=fff&rounded=true" alt="Admin Profile" class="admin-card-avatar" id="adminCardAvatar" onerror="this.onerror=null;this.src='avatars/default.png'">
                 <div class="admin-card-info">
                     <h3 id="adminName">Đang tải...</h3>
                     <p id="adminCode">Mã số: --</p>
@@ -65,17 +72,17 @@
             <section class="dashboard-section">
                 <div class="section-title">Khu vực quản lý</div>
                 <div class="management-buttons">
-                    <button class="btn-manage" onclick="toggleModal('modalMembers')">
+                    <button type="button" class="btn-manage" onclick="toggleModal('modalMembers')">
                         <i class="fa-solid fa-address-book"></i> Quản lý thành viên
                     </button>
-                    <button class="btn-manage" onclick="toggleModal('modalAddMember')">
+                    <button type="button" class="btn-manage" onclick="toggleModal('modalAddMember')">
                         <i class="fa-solid fa-user-plus"></i> Thêm thành viên mới
                     </button>
-                    <button class="btn-manage" onclick="toggleModal('modalResetPin')">
+                    <button type="button" class="btn-manage" onclick="toggleModal('modalResetPin')">
                         <i class="fa-solid fa-key"></i> Đặt lại mã PIN thành viên
                     </button>
                
-                    <button class="btn-manage danger" onclick="alert('Tính năng bảo mật dữ liệu!')">
+                    <button type="button" class="btn-manage danger" onclick="alert('Tính năng bảo mật dữ liệu!')">
                         <i class="fa-solid fa-trash-can"></i> Xóa dữ liệu tập luyện
                     </button>
                 </div>
@@ -84,21 +91,20 @@
 
         <!-- Nút đăng xuất hệ thống -->
         <div class="logout-wrapper">
-            <button id="logoutBtn" class="btn-logout">
+            <button type="button" id="logoutBtn" class="btn-logout">
                 <i class="fa-solid fa-power-off"></i> Đăng xuất hệ thống
             </button>
         </div>
         <div class="bottom-spacer"></div>
 
-        <!-- THANH ĐIỀU HƯỚNG ĐÁY MÀN HÌNH (Đã gắn chính xác class active cho mục ADMIN) -->
         <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
         <nav class="bottom-nav">
-            <a href="admin.html" class="nav-item">
+            <a href="admin.html" class="nav-item active">
                 <i class="fa-solid fa-shield-halved"></i>
                 <span>ADMIN</span>
             </a>
             <a href="profile.html" class="nav-item">
-                <i class="fa-solid fa-medal"></i>
+                <i class="fa-solid fa-id-badge"></i>
                 <span>Tường</span>
             </a>
             <a href="member.html" class="nav-item">
@@ -108,8 +114,7 @@
             <a href="ranking.html" class="nav-item">
                 <i class="fa-solid fa-trophy"></i>
                 <span>Xếp hạng</span>
-            </a>  
-            
+            </a>
             <a href="wall.html" class="nav-item">
                 <i class="fa-solid fa-medal"></i>
                 <span>Thành tích</span>
@@ -127,7 +132,7 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h3>Danh sách thành viên</h3>
-                <button onclick="toggleModal('modalMembers')">&times;</button>
+                <button type="button" onclick="toggleModal('modalMembers')">&times;</button>
             </div>
             <div class="modal-body scrollable">
                 <div id="membersContainerList">Đang tải dữ liệu...</div>
@@ -139,20 +144,20 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h3>Thêm thành viên</h3>
-                <button onclick="toggleModal('modalAddMember')">&times;</button>
+                <button type="button" onclick="toggleModal('modalAddMember')">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="addMemberForm" class="admin-form">
                     <div class="form-group">
-                        <label>Họ tên thành viên</label>
+                        <label for="addName">Họ tên thành viên</label>
                         <input type="text" id="addName" name="name" required autocomplete="name" placeholder="Ví dụ: NAM">
                     </div>
                     <div class="form-group">
-                        <label>Mã PIN đăng nhập (Số)</label>
+                        <label for="addPin">Mã PIN đăng nhập (Số)</label>
                         <input type="password" id="addPin" name="password" required autocomplete="new-password" placeholder="Mật khẩu 6 số">
                     </div>
                     <div class="form-group">
-                        <label>Vai trò</label>
+                        <label for="addRole">Vai trò</label>
                         <select id="addRole">
                             <option value="MEMBER">MEMBER</option>
                             <option value="ADMIN">ADMIN</option>
@@ -168,20 +173,20 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h3>Đặt lại mã PIN</h3>
-                <button onclick="toggleModal('modalResetPin')">&times;</button>
+                <button type="button" onclick="toggleModal('modalResetPin')">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="resetPinForm" class="admin-form">
                     <input type="text" name="username" class="hidden-username-input" aria-hidden="true" autocomplete="username">
                     
                     <div class="form-group">
-                        <label>Chọn thành viên</label>
+                        <label for="resetUserSelect">Chọn thành viên</label>
                         <select id="resetUserSelect" required>
                             <option value="">-- Chọn thành viên --</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Mã PIN bảo mật mới</label>
+                        <label for="resetNewPin">Mã PIN bảo mật mới</label>
                         <input type="password" id="resetNewPin" pattern="[0-9]*" inputmode="numeric" required autocomplete="new-password" placeholder="Nhập chuỗi số mới">
                     </div>
                     <button type="submit" class="btn-submit-form">Cập Nhật Mã PIN</button>
@@ -194,14 +199,14 @@
         <div class="modal-box">
             <div class="modal-header">
                 <h3>Sửa thành tích</h3>
-                <button onclick="toggleModal('modalEditActivity')">&times;</button>
+                <button type="button" onclick="toggleModal('modalEditActivity')">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="editActivityForm" class="admin-form">
                     <input type="hidden" id="editRowIndex">
-                    <div class="form-group"><label>Bơi (m)</label><input type="number" id="editSwim" step="1"></div>
-                    <div class="form-group"><label>Đạp (km)</label><input type="number" id="editBike" step="0.01"></div>
-                    <div class="form-group"><label>Chạy (km)</label><input type="number" id="editRun" step="0.01"></div>
+                    <div class="form-group"><label for="editSwim">Bơi (m)</label><input type="number" id="editSwim" step="1"></div>
+                    <div class="form-group"><label for="editBike">Đạp (km)</label><input type="number" id="editBike" step="0.01"></div>
+                    <div class="form-group"><label for="editRun">Chạy (km)</label><input type="number" id="editRun" step="0.01"></div>
                     <button type="submit" class="btn-submit-form">Cập Nhật Dữ Liệu</button>
                 </form>
             </div>
@@ -211,6 +216,22 @@
     <!-- SCRIPTS -->
     <script src="js/api.js"></script>
     <script src="js/admin.js"></script>
+    <script>
+        function loadThemeCss(themeName) {
+            let themeLink = document.getElementById('dynamic-theme-css');
+            if (!themeLink) {
+                themeLink = document.createElement('link');
+                themeLink.id = 'dynamic-theme-css';
+                themeLink.rel = 'stylesheet';
+                document.head.appendChild(themeLink);
+            }
+            themeLink.href = (!themeName || themeName === 'default') ? '' : `css/theme/${themeName}.css`;
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem('app_theme');
+            if (savedTheme) loadThemeCss(savedTheme);
+        });
+    </script>
    
 </body>
 </html>
