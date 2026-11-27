@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Thành Viên - TRIATHLON LỤC NAM</title>
+    <link rel="icon" type="image/png" href="avatars/TRILN.png">
+    <link rel="apple-touch-icon" href="avatars/TRILN.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Triathlon Lục Nam">
+    <link rel="manifest" href="manifest.json">
 
     <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,7 +116,7 @@
         <!-- HEADER CỐ ĐỊNH KÈM MENU CHỌN MÀU DẠNG CHẤM TRÒN -->
         <header class="app-header">
             <div class="header-left">
-                <img src="avatars/TRILN.png" alt="Logo" class="mini-logo" onerror="this.src='avatars/default.jpg'">
+                <img src="avatars/TRILN.png" alt="Logo" class="mini-logo" onerror="this.onerror=null;this.src='avatars/default.png'">
                 <span class="brand-name">TRIATHLON LỤC NAM</span>
             </div>
 
@@ -151,7 +158,7 @@
             <!-- THẺ PROFILE TÓM TẮT THÀNH VIÊN -->
             <section class="profile-card">
                 <div class="profile-main">
-                    <img id="userAvatar" src="https://ui-avatars.com/api/?name=User" alt="Avatar" class="profile-avatar">
+                    <img id="userAvatar" src="https://ui-avatars.com/api/?name=User" alt="Avatar" class="profile-avatar" onerror="this.onerror=null;this.src='avatars/default.png'">
                     <div class="profile-info">
                         <h3 id="userName">Đang tải...</h3>
                         <p id="userCode">Mã số: --</p>
@@ -305,7 +312,6 @@
             <div class="bottom-spacer"></div>
 
         </main>
-        
     </div>
 
     <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
@@ -315,7 +321,7 @@
             <span>ADMIN</span>
         </a>
         <a href="profile.html" class="nav-item">
-            <i class="fa-solid fa-medal"></i>
+            <i class="fa-solid fa-id-badge"></i>
             <span>Tường</span>
         </a>
         <a href="member.html" class="nav-item active">
@@ -342,7 +348,7 @@
             <h3 style="margin-top:0; color:var(--primary, #2e7d32); margin-bottom:15px; font-size:18px;"><i class="fa-solid fa-clipboard-list"></i> Chi tiết buổi tập</h3>
 
             <div style="margin-bottom:12px;">
-                <label style="display:block; font-weight:600; font-size:13px; margin-bottom:5px;">Mức độ:</label>
+                <label for="inputLevel" style="display:block; font-weight:600; font-size:13px; margin-bottom:5px;">Mức độ:</label>
                 <select id="inputLevel" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
                     <option value="Rất dễ">Rất dễ</option>
                     <option value="Bình thường" selected>Bình thường</option>
@@ -352,17 +358,17 @@
             </div>
 
             <div style="margin-bottom:12px;">
-                <label style="display:block; font-weight:600; font-size:13px; margin-bottom:5px;">Mục tiêu:</label>
+                <label for="inputGoal" style="display:block; font-weight:600; font-size:13px; margin-bottom:5px;">Mục tiêu:</label>
                 <input type="text" id="inputGoal" placeholder="VD: Giữ pace, tăng tốc..." style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;">
             </div>
 
             <div style="margin-bottom:12px;">
-                <label style="display:block; font-weight:600; font-size:13px; margin-bottom:5px;">Chấn thương:</label>
+                <label for="inputInjury" style="display:block; font-weight:600; font-size:13px; margin-bottom:5px;">Chấn thương:</label>
                 <input type="text" id="inputInjury" placeholder="VD: Không / Đau gối nhẹ..." value="Không" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;">
             </div>
 
             <div style="margin-bottom:20px;">
-                <label style="display:block; font-weight:600; font-size:13px; margin-bottom:5px;">Ghi chú:</label>
+                <label for="inputNote" style="display:block; font-weight:600; font-size:13px; margin-bottom:5px;">Ghi chú:</label>
                 <textarea id="inputNote" placeholder="Cảm giác buổi tập, thời tiết..." style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; height:60px; box-sizing:border-box; resize:none;"></textarea>
             </div>
 
@@ -376,5 +382,21 @@
     <!-- JS Scripts Layer -->
     <script src="js/api.js"></script>
     <script src="js/member.js"></script>
+    <script>
+        function loadThemeCss(themeName) {
+            let themeLink = document.getElementById('dynamic-theme-css');
+            if (!themeLink) {
+                themeLink = document.createElement('link');
+                themeLink.id = 'dynamic-theme-css';
+                themeLink.rel = 'stylesheet';
+                document.head.appendChild(themeLink);
+            }
+            themeLink.href = (!themeName || themeName === 'default') ? '' : `css/theme/${themeName}.css`;
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem('app_theme');
+            if (savedTheme) loadThemeCss(savedTheme);
+        });
+    </script>
 </body>
 </html>
