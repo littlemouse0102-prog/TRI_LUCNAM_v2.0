@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Hồ Sơ Vận Động Viên - Strava Style</title>
+    <link rel="icon" type="image/png" href="avatars/TRILN.png">
+    <link rel="apple-touch-icon" href="avatars/TRILN.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Triathlon Lục Nam">
+    <link rel="manifest" href="manifest.json">
     
     <!-- Google Fonts & Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,16 +32,16 @@
         <header class="app-header-strava">
             <div class="header-top-row">
                 <div class="user-mini-profile">
-                    <img src="avatars/default.png" alt="Avatar" id="header-avatar" onerror="this.src='avatars/default.jpg'">
+                    <img src="avatars/default.png" alt="Avatar" id="header-avatar" onerror="this.onerror=null;this.src='avatars/default.png'">
                 </div>
                 <div class="header-title">Hồ Sơ</div>
                 <div class="header-actions"></div>
             </div>
 
-            <!-- THANH TABS CHÍNH (Đã đưa Hoạt động lên trước Tiến trình) -->
+            <!-- THANH TABS CHÍNH -->
             <div class="strava-main-tabs">
-                <button class="main-tab-btn active" onclick="switchMainTab('activities', event)">Hoạt động</button>
-                <button class="main-tab-btn" onclick="switchMainTab('progress', event)">Tiến trình</button>
+                <button type="button" class="main-tab-btn active" onclick="switchMainTab('activities', event)">Hoạt động</button>
+                <button type="button" class="main-tab-btn" onclick="switchMainTab('progress', event)">Tiến trình</button>
             </div>
         </header>
 
@@ -54,7 +61,7 @@
             <div id="profile-bio-section">
                 <div class="profile-main-info">
                     <div class="avatar-large-wrapper">
-                        <img src="avatars/default.png" alt="Avatar" id="user-avatar" onerror="this.src='avatars/default.jpg'">
+                        <img src="avatars/default.png" alt="Avatar" id="user-avatar" onerror="this.onerror=null;this.src='avatars/default.png'">
                     </div>
                     <div class="user-details-text">
                         <h2 id="user-name">Đang tải...</h2>
@@ -63,9 +70,7 @@
                 </div>
             </div>
 
-            <!-- KHU VỰC THÀNH TÍCH CÁC THÁNG (Sẽ tự động ẩn khi ở tab Hoạt động) -->
-            
-            <!-- ================= THẺ 1: HOẠT ĐỘNG (Đã được đưa lên đầu) ================= -->
+            <!-- ================= THẺ 1: HOẠT ĐỘNG ================= -->
             <div class="tab-pane active" id="tab-activities">
                 <div class="search-activity-box" style="margin-bottom: 12px;">
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -76,21 +81,23 @@
                     <p style="text-align: center; color: var(--text-secondary); margin: 20px 0;">Đang cập nhật danh sách hoạt động gần đây...</p>
                 </div>
             </div>
+
             <div class="profile-section">
                 <h3 class="section-title">🏆 Thành tích các tháng</h3>
                 <div id="user-achievement-container" class="achievement-grid-container">
                     <!-- Dữ liệu render tự động từ JS -->
                 </div>
             </div>
+
             <!-- ================= THẺ 2: TIẾN TRÌNH ================= -->
             <div class="tab-pane" id="tab-progress">
                 
                 <!-- Bộ lọc môn thể thao -->
                 <div class="sport-filter-chips">
-                    <button class="chip active" onclick="filterSport('all', event)"><i class="fa-solid fa-chart-pie"></i> Tổng</button>
-                    <button class="chip" onclick="filterSport('bike', event)"><i class="fa-solid fa-person-biking"></i> Đạp xe</button>
-                    <button class="chip" onclick="filterSport('swim', event)"><i class="fa-solid fa-person-swimming"></i> Bơi lội</button>
-                    <button class="chip" onclick="filterSport('run', event)"><i class="fa-solid fa-person-running"></i> Chạy bộ</button>
+                    <button type="button" class="chip active" onclick="filterSport('all', event)"><i class="fa-solid fa-chart-pie"></i> Tổng</button>
+                    <button type="button" class="chip" onclick="filterSport('bike', event)"><i class="fa-solid fa-person-biking"></i> Đạp xe</button>
+                    <button type="button" class="chip" onclick="filterSport('swim', event)"><i class="fa-solid fa-person-swimming"></i> Bơi lội</button>
+                    <button type="button" class="chip" onclick="filterSport('run', event)"><i class="fa-solid fa-person-running"></i> Chạy bộ</button>
                 </div>
 
                 <!-- Card Thống kê theo thời gian -->
@@ -98,7 +105,7 @@
                     <div class="card-section-header">
                         <div class="card-section-title" id="chart-title">Tháng này</div>
                         <div class="chart-time-filters">
-                            <button class="time-filter-btn active" onclick="switchChartTime('month', event)">Tháng</button>
+                            <button type="button" class="time-filter-btn active" onclick="switchChartTime('month', event)">Tháng</button>
                         </div>
                     </div>
 
@@ -145,8 +152,6 @@
                 </div>
             </div>
 
-
-
         </main>
 
         <div class="bottom-spacer"></div>
@@ -158,7 +163,7 @@
                 <span>ADMIN</span>
             </a>
             <a href="profile.html" class="nav-item active">
-                <i class="fa-solid fa-medal"></i>
+                <i class="fa-solid fa-id-badge"></i>
                 <span>Tường</span>
             </a>
             <a href="member.html" class="nav-item">
@@ -168,7 +173,7 @@
             <a href="ranking.html" class="nav-item">
                 <i class="fa-solid fa-trophy"></i>
                 <span>Xếp hạng</span>
-            </a>  
+            </a>
             <a href="wall.html" class="nav-item">
                 <i class="fa-solid fa-medal"></i>
                 <span>Thành tích</span>
@@ -183,6 +188,22 @@
     <!-- Tệp JavaScript xử lý giao diện -->
     <script src="js/api.js"></script>
     <script src="js/profile.js"></script>
+    <script>
+        function loadThemeCss(themeName) {
+            let themeLink = document.getElementById('dynamic-theme-css');
+            if (!themeLink) {
+                themeLink = document.createElement('link');
+                themeLink.id = 'dynamic-theme-css';
+                themeLink.rel = 'stylesheet';
+                document.head.appendChild(themeLink);
+            }
+            themeLink.href = (!themeName || themeName === 'default') ? '' : `css/theme/${themeName}.css`;
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem('app_theme');
+            if (savedTheme) loadThemeCss(savedTheme);
+        });
+    </script>
 
 </body>
 </html>
