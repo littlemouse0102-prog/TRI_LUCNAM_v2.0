@@ -1,0 +1,23 @@
+/* 2. Slate Modern — Apple Style */
+:root {
+  --primary: #642b3b;
+  --primary-hover: #122b54;
+  --primary-light: #f1f5f9;
+  --secondary: #475569;
+  --dark: #0d163f;
+  --light: #f8fafc;
+  --white: #ffffff;
+  --border: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #083067;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --warning: #f59e0b;
+
+  --apple-bg: #f1f3f7;
+  --apple-elevated: #ffffff;
+  --apple-glass: rgba(255, 255, 255, 0.8);
+  --apple-glass-strong: rgba(248, 250, 252, 0.9);
+  --apple-separator: rgba(15, 23, 42, 0.14);
+  --apple-secondary-fill: rgba(71, 85, 105, 0.11);
+}

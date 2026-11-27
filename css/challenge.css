@@ -1,0 +1,273 @@
+/* ==========================================================================
+   TRIATHLON LỤC NAM - APPLE CHALLENGE STYLESHEET (challenge.css)
+   Khung 430px • Banner • Registration Card • Segmented Sub-Tabs • Ranking
+   ========================================================================== */
+
+.challenge-page-content {
+  padding: 14px 16px;
+}
+
+.challenge-banner-card {
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+  background: var(--white, #ffffff);
+  border: 0.5px solid var(--border, rgba(60, 60, 67, 0.14));
+}
+
+.challenge-banner-img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.registration-status-card,
+.challenge-info-card {
+  background: var(--white, #ffffff);
+  border: 0.5px solid var(--border, rgba(60, 60, 67, 0.14));
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.registration-status-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main, #1c1c1e);
+  margin-bottom: 10px;
+}
+
+.reg-info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-muted, #636366);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid var(--border, rgba(60, 60, 67, 0.14));
+}
+
+.participants-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.count-participant {
+  font-size: 13px;
+  color: var(--text-main, #1c1c1e);
+}
+
+.avatar-group-overlap {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-group-overlap img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--white, #ffffff);
+  object-fit: cover;
+  margin-left: -8px;
+}
+
+.avatar-group-overlap img:first-child {
+  margin-left: 0;
+}
+
+/* --- Segmented Sub-Tabs --- */
+.sub-tab-navigation {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: rgba(120, 120, 128, 0.14);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sub-tab-navigation::-webkit-scrollbar {
+  display: none;
+}
+
+.sub-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main, #1c1c1e);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sub-tab-btn.active {
+  background-color: var(--white, #ffffff);
+  color: var(--text-main, #1c1c1e);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.sub-tab-content {
+  display: none;
+}
+
+.sub-tab-content.active {
+  display: block;
+}
+
+/* --- Ranking --- */
+.ranking-filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ranking-filter-bar input,
+.ranking-filter-bar select {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 13px;
+  background: rgba(120, 120, 128, 0.12);
+  color: var(--text-main, #1c1c1e);
+}
+
+.ranking-filter-bar input {
+  flex: 1;
+}
+
+.total-achievement-banner {
+  font-size: 12.5px;
+  color: var(--text-muted, #636366);
+  margin-bottom: 12px;
+  background: var(--white, #ffffff);
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 0.5px solid var(--border, rgba(60, 60, 67, 0.14));
+}
+
+.total-achievement-banner b {
+  color: var(--primary, #059669);
+}
+
+.athlete-ranking-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.athlete-item {
+  background: var(--white, #ffffff);
+  border: 0.5px solid var(--border, rgba(60, 60, 67, 0.14));
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.athlete-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rank-number {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted, #636366);
+  width: 22px;
+  text-align: center;
+}
+
+.rank-number.top-1 {
+  color: #d97706;
+}
+
+.rank-number.top-2 {
+  color: #636366;
+}
+
+.rank-number.top-3 {
+  color: #b45309;
+}
+
+.athlete-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 0.5px solid var(--border, rgba(60, 60, 67, 0.14));
+}
+
+.athlete-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.athlete-meta h4 {
+  font-size: 13.5px;
+  color: var(--text-main, #1c1c1e);
+  font-weight: 600;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-bar-wrap {
+  width: 100%;
+  max-width: 130px;
+  height: 6px;
+  background: rgba(120, 120, 128, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary, #059669);
+  border-radius: 999px;
+}
+
+.athlete-score {
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--text-muted, #636366);
+  white-space: nowrap;
+}
+
+.athlete-score b {
+  color: var(--primary, #059669);
+  font-size: 13.5px;
+  display: block;
+}
+
+.challenge-info-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main, #1c1c1e);
+  margin-bottom: 8px;
+}
+
+.challenge-info-card p,
+.challenge-info-card li {
+  font-size: 13.5px;
+  color: var(--text-main, #1c1c1e);
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+.challenge-info-card ul {
+  padding-left: 18px;
+}

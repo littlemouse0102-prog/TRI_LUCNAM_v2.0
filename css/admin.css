@@ -1,0 +1,396 @@
+/* ==========================================================================
+   TRIATHLON LỤC NAM - APPLE ADMIN STYLESHEET (admin.css)
+   Khung 430px • Admin Card • 3x3 Stats Grid • Grouped Actions • Sheet Modal
+   ========================================================================== */
+
+:root {
+  --primary: #059669;
+  --primary-hover: #047857;
+  --dark: #064e3b;
+  --light: #ecfdf5;
+  --white: #ffffff;
+  --background: #f2f2f7;
+  --border: rgba(60, 60, 67, 0.14);
+  --text-main: #1c1c1e;
+  --text-muted: #636366;
+  --amber: #f59e0b;
+  --danger: #ff3b30;
+  --danger-hover: #d70015;
+  --card-shadow: 0 6px 24px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--background);
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+  touch-action: pan-y;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--background);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+  overflow-x: hidden;
+  margin: 0 auto;
+}
+
+.app-content {
+  padding: 16px;
+  flex: 1;
+}
+
+/* --- Header --- */
+.app-header {
+  background: rgba(249, 249, 251, 0.88);
+  backdrop-filter: saturate(190%) blur(22px);
+  -webkit-backdrop-filter: saturate(190%) blur(22px);
+  color: var(--text-main);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 0.5px solid var(--border);
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+}
+
+/* --- Admin Profile Card --- */
+.admin-card {
+  background-color: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 18px;
+}
+
+.admin-card-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  flex-shrink: 0;
+}
+
+.admin-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-card-info h3 {
+  font-size: 17px;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.admin-card-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.admin-card-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary) !important;
+  font-weight: 600;
+  margin-top: 5px !important;
+}
+
+/* --- Stats Grid --- */
+.dashboard-section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  padding-left: 2px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-card {
+  background: var(--white);
+  padding: 12px 8px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  border: 0.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-card-header {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.stat-card-body {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+[id$="Val"],
+.stat-card-body span {
+  font-size: 11px !important;
+  color: var(--text-muted) !important;
+  font-weight: 600;
+}
+
+[id$="Name"] {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 96px;
+  margin: 0 auto;
+}
+
+/* --- Management Rows --- */
+.management-buttons {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.btn-manage {
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-bottom: 0.5px solid var(--border);
+  color: var(--text-main);
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.btn-manage:last-child {
+  border-bottom: none;
+}
+
+.btn-manage i {
+  font-size: 15px;
+  color: var(--primary);
+  width: 20px;
+  text-align: center;
+}
+
+.btn-manage:hover {
+  background-color: rgba(120, 120, 128, 0.06);
+}
+
+.btn-manage.danger {
+  color: var(--danger);
+}
+
+.btn-manage.danger i {
+  color: var(--danger);
+}
+
+/* --- Forms & Logout --- */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+  background-color: rgba(120, 120, 128, 0.12);
+  color: var(--text-main);
+}
+
+.btn-submit-form {
+  width: 100%;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 13px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.logout-wrapper {
+  margin: 12px 16px 8px;
+}
+
+.btn-logout {
+  background-color: var(--white) !important;
+  color: var(--danger) !important;
+  border: 0.5px solid var(--border) !important;
+  padding: 14px !important;
+  border-radius: 16px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  font-size: 14px !important;
+  box-shadow: var(--card-shadow);
+}
+
+.hidden-username-input {
+  display: none;
+}
+
+/* --- Bottom Sheet Modal --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--white);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  padding: 20px;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.modal-overlay.show .modal-box {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.5px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-header h3 {
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modal-header button {
+  background: rgba(120, 120, 128, 0.12);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-body.scrollable {
+  overflow-y: auto;
+}

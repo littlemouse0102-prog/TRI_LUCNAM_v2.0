@@ -1,0 +1,295 @@
+/* ==========================================================================
+   TRIATHLON LỤC NAM - APPLE GLOBAL STYLESHEET (global.css)
+   Khung 430px • iOS Grouped Surfaces • Glassmorphism • Đồng bộ 20 theme
+   ========================================================================== */
+
+:root {
+  --app-max-width: 430px;
+  --apple-bg: #f2f2f7;
+  --apple-elevated: #ffffff;
+  --apple-secondary-fill: rgba(120, 120, 128, 0.12);
+  --apple-tertiary-fill: rgba(118, 118, 128, 0.08);
+  --apple-glass: rgba(255, 255, 255, 0.78);
+  --apple-glass-strong: rgba(249, 249, 251, 0.88);
+  --apple-separator: rgba(60, 60, 67, 0.14);
+  --apple-label: #1c1c1e;
+  --apple-secondary-label: #636366;
+  --apple-tertiary-label: #8e8e93;
+  --accent: var(--primary, #007aff);
+  --accent-hover: var(--primary-hover, #0062cc);
+  --radius-card: 22px;
+  --radius-subcard: 16px;
+  --radius-control: 12px;
+  --nav-height: 62px;
+  --shadow-apple-card: 0 6px 24px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.03);
+  --shadow-apple-float: 0 16px 38px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --spring-apple: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--apple-bg);
+  color: var(--apple-label);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: -0.014em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.app-container,
+.app-shell,
+.mobile-container,
+.main-container,
+.container {
+  width: 100%;
+  max-width: var(--app-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Sticky Frosted Header --- */
+header,
+.app-header,
+.top-header,
+.feed-header,
+.app-header-strava,
+.fb-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--apple-glass-strong);
+  backdrop-filter: saturate(190%) blur(22px);
+  -webkit-backdrop-filter: saturate(190%) blur(22px);
+  border-bottom: 0.5px solid var(--apple-separator);
+  transition: background-color 0.25s var(--ease-apple), border-color 0.25s var(--ease-apple);
+}
+
+/* --- Apple Grouped Cards --- */
+.card,
+.stat-card,
+.profile-card,
+.admin-card,
+.post-card,
+.composer-card,
+.activity-card,
+.ranking-card,
+.section-card,
+.modal-content {
+  background: var(--apple-elevated);
+  border-radius: var(--radius-card);
+  border: 0.5px solid var(--apple-separator);
+  box-shadow: var(--shadow-apple-card);
+  transition: transform 0.28s var(--spring-apple),
+              box-shadow 0.28s var(--ease-apple),
+              background-color 0.25s var(--ease-apple);
+}
+
+@media (hover: hover) {
+  .activity-card:hover,
+  .post-card:hover,
+  .stat-card:hover {
+    transform: translateY(-1.5px);
+    box-shadow: var(--shadow-apple-float);
+  }
+}
+
+/* --- Tactile Buttons --- */
+button,
+.btn,
+.submit-btn,
+.tab-btn,
+.main-tab-btn,
+.sub-tab-btn,
+.chip,
+.action-btn {
+  font-family: inherit;
+  letter-spacing: -0.012em;
+  transition: transform 0.16s var(--spring-apple),
+              background-color 0.2s var(--ease-apple),
+              color 0.2s var(--ease-apple),
+              box-shadow 0.2s var(--ease-apple),
+              opacity 0.2s var(--ease-apple);
+}
+
+button:active,
+.btn:active,
+.submit-btn:active,
+.tab-btn:active,
+.main-tab-btn:active,
+.sub-tab-btn:active,
+.chip:active,
+.action-btn:active,
+.nav-item:active {
+  transform: scale(0.96);
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.45;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* --- Apple Fill Inputs --- */
+input,
+select,
+textarea,
+.decimal-input,
+.comment-input {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--apple-label);
+  background: var(--apple-secondary-fill);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  transition: background-color 0.2s var(--ease-apple),
+              border-color 0.2s var(--ease-apple),
+              box-shadow 0.2s var(--ease-apple);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.decimal-input:focus,
+.comment-input:focus {
+  outline: none;
+  background: var(--apple-elevated);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* --- Popover Dropdowns --- */
+.theme-dropdown,
+.options-dropdown {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top right;
+  pointer-events: none;
+  visibility: hidden;
+  border-radius: 18px;
+  border: 0.5px solid var(--apple-separator);
+  background: var(--apple-glass-strong);
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  box-shadow: var(--shadow-apple-float);
+  transition: opacity 0.2s var(--ease-apple),
+              transform 0.24s var(--spring-apple),
+              visibility 0.2s;
+}
+
+.theme-dropdown.show,
+.options-dropdown.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* --- Floating Glass Bottom Tab Bar --- */
+.bottom-nav {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  max-width: var(--app-max-width) !important;
+  height: var(--nav-height) !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  justify-content: space-around !important;
+  align-items: center !important;
+  background: var(--apple-glass-strong) !important;
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  border-top: 0.5px solid var(--apple-separator) !important;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05) !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottom-nav .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  height: 100%;
+  text-decoration: none;
+  color: var(--apple-tertiary-label);
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: transform 0.18s var(--spring-apple), color 0.2s var(--ease-apple);
+}
+
+.bottom-nav .nav-item i {
+  font-size: 17px;
+  transition: transform 0.2s var(--spring-apple);
+}
+
+.bottom-nav .nav-item.active {
+  color: var(--accent) !important;
+}
+
+.bottom-nav .nav-item.active i {
+  transform: translateY(-1.5px);
+}
+
+.bottom-spacer,
+.bottom-spacer-large {
+  height: 86px;
+  width: 100%;
+}
+
+/* --- Animations --- */
+@keyframes appleItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in,
+.history-item,
+.activity-item,
+.row-item,
+.member-item {
+  animation: appleItemEnter 0.28s var(--spring-apple) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

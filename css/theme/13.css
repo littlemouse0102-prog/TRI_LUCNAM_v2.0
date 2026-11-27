@@ -1,0 +1,22 @@
+:root {
+  --primary: #9a3412;
+  --primary-hover: #c2410c;
+  --primary-light: #ffedd5;
+  --secondary: #ea580c;
+  --dark: #431407;
+  --light: #fff7ed;
+  --white: #ffffff;
+  --border: #fed7aa;
+  --text-main: #7c2d12;
+  --text-muted: #f97316;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --warning: #d97706;
+
+  --apple-bg: #f8f2ee;
+  --apple-elevated: #ffffff;
+  --apple-glass: rgba(255, 255, 255, 0.8);
+  --apple-glass-strong: rgba(254, 250, 247, 0.9);
+  --apple-separator: rgba(154, 52, 18, 0.14);
+  --apple-secondary-fill: rgba(234, 88, 12, 0.1);
+}

@@ -1,0 +1,23 @@
+/* 18. Nord Frost — Apple Style */
+:root {
+  --primary: #3b4252;
+  --primary-hover: #434c5e;
+  --primary-light: #eceff4;
+  --secondary: #5e81ac;
+  --dark: #2e3440;
+  --light: #f8f9fb;
+  --white: #ffffff;
+  --border: #d8dee9;
+  --text-main: #2e3440;
+  --text-muted: #4c566a;
+  --danger: #bf616a;
+  --danger-bg: #f9e2e4;
+  --warning: #ebcb8b;
+
+  --apple-bg: #eef1f5;
+  --apple-elevated: #ffffff;
+  --apple-glass: rgba(255, 255, 255, 0.8);
+  --apple-glass-strong: rgba(248, 250, 252, 0.9);
+  --apple-separator: rgba(46, 52, 64, 0.14);
+  --apple-secondary-fill: rgba(94, 129, 172, 0.12);
+}
