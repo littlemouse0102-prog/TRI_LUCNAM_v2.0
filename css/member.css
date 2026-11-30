@@ -1,11 +1,13 @@
 /* ==========================================================================
-   TRIATHLON LỤC NAM - APPLE MEMBER STYLESHEET (member.css)
+   TRIATHLON LỤC NAM - APPLE MEMBER STYLESHEET (css/member.css)
    Khung 430px • Segmented Tabs • Grouped Cards • 3 Ô Ngang
    ========================================================================== */
 
 :root {
   --primary: #059669;
   --primary-hover: #047857;
+  --primary-light: #ecfdf5;
+  --secondary: #0284c7;
   --dark: #064e3b;
   --light: #ecfdf5;
   --white: #ffffff;
@@ -22,7 +24,7 @@
 .app-container {
   width: 100%;
   max-width: 430px;
-  background-color: var(--background);
+  background-color: var(--apple-bg, var(--background));
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -38,9 +40,9 @@
   flex: 1;
 }
 
-/* --- Header & Theme Dot Popover --- */
+/* --- Header & Controls --- */
 .app-header {
-  background: rgba(249, 249, 251, 0.86);
+  background: var(--apple-glass-strong, rgba(249, 249, 251, 0.86));
   backdrop-filter: saturate(190%) blur(22px);
   -webkit-backdrop-filter: saturate(190%) blur(22px);
   color: var(--text-main);
@@ -51,7 +53,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--apple-separator, var(--border));
 }
 
 .header-left {
@@ -73,6 +75,13 @@
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--text-main);
+}
+
+.header-controls,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .theme-container {
@@ -103,7 +112,7 @@
   position: absolute;
   right: 0;
   top: 40px;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--apple-elevated, rgba(255, 255, 255, 0.96));
   backdrop-filter: saturate(190%) blur(24px);
   -webkit-backdrop-filter: saturate(190%) blur(24px);
   border: 0.5px solid var(--border);
@@ -113,7 +122,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   width: 196px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
   z-index: 1000;
 }
 
@@ -131,14 +140,17 @@
   transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.theme-dot-option:hover {
-  transform: scale(1.12);
+.theme-dot-option:hover,
+.theme-dot-option.active {
+  transform: scale(1.14);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* --- Profile Summary Card --- */
 .profile-card {
-  background-color: var(--white);
-  border: 0.5px solid var(--border);
+  background-color: var(--apple-elevated, var(--white));
+  border: 0.5px solid var(--apple-separator, var(--border));
   border-radius: 22px;
   padding: 18px;
   box-shadow: var(--card-shadow);
@@ -149,7 +161,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  border-bottom: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--apple-separator, var(--border));
   padding-bottom: 14px;
   margin-bottom: 14px;
 }
@@ -159,7 +171,7 @@
   height: 60px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  border: 2px solid color-mix(in srgb, var(--primary) 30%, transparent);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   flex-shrink: 0;
 }
@@ -185,10 +197,10 @@
 }
 
 .badge {
-  background-color: var(--background);
+  background-color: var(--apple-secondary-fill, var(--background));
   padding: 10px 6px;
   border-radius: 14px;
-  border: 0.5px solid var(--border);
+  border: 0.5px solid var(--apple-separator, var(--border));
 }
 
 .badge-label {
@@ -241,7 +253,7 @@
 .toggle-form-btn {
   width: 100%;
   background-color: var(--primary);
-  color: var(--white);
+  color: #ffffff;
   border: none;
   padding: 14px 16px;
   border-radius: 16px;
@@ -252,6 +264,7 @@
   align-items: center;
   cursor: pointer;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 26%, transparent);
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .toggle-form-btn:hover {
@@ -271,8 +284,8 @@
 }
 
 .styled-form {
-  background-color: var(--white);
-  border: 0.5px solid var(--border);
+  background-color: var(--apple-elevated, var(--white));
+  border: 0.5px solid var(--apple-separator, var(--border));
   border-radius: 20px;
   padding: 16px;
   box-shadow: var(--card-shadow);
@@ -303,19 +316,25 @@
 .horizontal-inputs-grid input {
   width: 100%;
   padding: 10px 6px;
-  border: 1px solid transparent;
+  border: 0.5px solid var(--apple-separator, var(--border));
   border-radius: 12px;
   font-size: 14px;
   font-weight: 600;
   text-align: center;
-  background-color: rgba(120, 120, 128, 0.12);
+  background-color: var(--apple-secondary-fill, rgba(120, 120, 128, 0.12));
   color: var(--text-main);
+  outline: none;
+}
+
+.horizontal-inputs-grid input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
 .horizontal-inputs-grid input::placeholder {
   font-size: 11px;
   font-weight: 400;
-  color: #8e8e93;
+  color: var(--text-muted);
 }
 
 .input-tip {
@@ -329,7 +348,7 @@
 .submit-btn {
   width: 100%;
   background-color: var(--primary);
-  color: var(--white);
+  color: #ffffff;
   border: none;
   padding: 13px;
   border-radius: 14px;
@@ -356,7 +375,7 @@
   display: flex;
   gap: 4px;
   margin-bottom: 12px;
-  background: rgba(120, 120, 128, 0.14);
+  background: var(--apple-secondary-fill, rgba(120, 120, 128, 0.14));
   padding: 3px;
   border-radius: 12px;
 }
@@ -374,14 +393,14 @@
 }
 
 .tab-btn.active {
-  background-color: var(--white) !important;
+  background-color: var(--apple-elevated, var(--white)) !important;
   color: var(--text-main) !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .tab-content {
-  background-color: var(--white);
-  border: 0.5px solid var(--border);
+  background-color: var(--apple-elevated, var(--white));
+  border: 0.5px solid var(--apple-separator, var(--border));
   border-radius: 20px;
   padding: 14px;
   box-shadow: var(--card-shadow);
@@ -402,8 +421,10 @@
 
 .history-item,
 .scroll-viewport .activity-item {
-  padding: 12px 0;
-  border-bottom: 0.5px solid var(--border);
+  padding: 11px 10px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  border: 0.5px solid var(--apple-separator, var(--border));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -412,7 +433,7 @@
 
 .history-item:last-child,
 .scroll-viewport .activity-item:last-child {
-  border-bottom: none;
+  margin-bottom: 0;
 }
 
 .empty-log {
@@ -424,9 +445,9 @@
 
 /* --- Ranking Table --- */
 .ranking-table-container {
-  background-color: var(--white);
+  background-color: var(--apple-elevated, var(--white));
   border-radius: 20px;
-  border: 0.5px solid var(--border);
+  border: 0.5px solid var(--apple-separator, var(--border));
   max-height: 230px;
   min-height: 160px;
   overflow-y: auto;
@@ -445,7 +466,7 @@
 
 .ranking-table th,
 .ranking-header-row {
-  background-color: #f9f9fb;
+  background-color: var(--apple-elevated, #f9f9fb);
   color: var(--text-muted);
   font-size: 11px;
   font-weight: 600;
@@ -455,14 +476,14 @@
   top: 0;
   z-index: 10;
   text-transform: uppercase;
-  border-bottom: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--apple-separator, var(--border));
 }
 
 .ranking-table td {
   padding: 11px 8px;
   font-size: 13px;
   color: var(--text-main);
-  border-bottom: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--apple-separator, var(--border));
 }
 
 .ranking-table tr:last-child td {
@@ -495,8 +516,8 @@
 
 /* --- Suggestion Section --- */
 .suggestion-section {
-  background: var(--white);
-  border: 0.5px solid var(--border);
+  background: var(--apple-elevated, var(--white));
+  border: 0.5px solid var(--apple-separator, var(--border));
   border-radius: 22px;
   padding: 16px;
   margin-bottom: 20px;
@@ -508,7 +529,7 @@
 }
 
 .suggestion-goal-box {
-  background: var(--background);
+  background: var(--apple-secondary-fill, var(--background));
   border-left: 3.5px solid var(--primary);
   padding: 12px;
   border-radius: 12px;
@@ -537,11 +558,11 @@
 .training-suggestion-box {
   font-weight: 600;
   color: var(--primary);
-  background: var(--background);
+  background: var(--apple-secondary-fill, var(--background));
   padding: 12px;
   border-radius: 12px;
   margin-top: 6px;
-  border: 0.5px solid var(--border);
+  border: 0.5px solid var(--apple-separator, var(--border));
 }
 
 /* --- Destructive Apple Button --- */
@@ -551,22 +572,22 @@
 }
 
 .btn-logout {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  width: 100% !important;
-  padding: 14px !important;
-  background-color: var(--white) !important;
-  color: var(--danger) !important;
-  border: 0.5px solid var(--border) !important;
-  border-radius: 16px !important;
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  cursor: pointer !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background-color: var(--apple-elevated, var(--white));
+  color: var(--danger);
+  border: 0.5px solid var(--apple-separator, var(--border));
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
   box-shadow: var(--card-shadow);
 }
 
 .btn-logout:hover {
-  background-color: rgba(255, 59, 48, 0.08) !important;
+  background-color: rgba(255, 59, 48, 0.08);
 }
