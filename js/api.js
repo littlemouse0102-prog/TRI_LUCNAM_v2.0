@@ -119,3 +119,33 @@ function getCurrentUser() {
         return null;
     }
 }
+(function syncGlassOnPageLoad() {
+    const apply = (val) => {
+        const num = Number(val);
+        const level = (val === null || val === undefined || val === '' || Number.isNaN(num))
+            ? '2'
+            : String(Math.min(4, Math.max(0, Math.trunc(num))));
+        document.documentElement.setAttribute('data-glass-level', level);
+        if (document.body) {
+            document.body.setAttribute('data-glass-level', level);
+        }
+    };
+
+    const run = () => {
+        try {
+            apply(localStorage.getItem('tln_glass_level') ?? '2');
+        } catch (_) {
+            apply('2');
+        }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run);
+    } else {
+        run();
+    }
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'tln_glass_level') apply(e.newValue);
+    });
+})();
