@@ -12,6 +12,44 @@ const THEME_PREVIEW_COLORS = {
     '17': '#0f172a', '18': '#3b82f6', '19': '#581c87', '20': '#78350f'
 };
 
+const GLASS_STORAGE_KEY = 'tln_glass_level';
+const THEME_STORAGE_KEY = 'app_theme';
+
+const FALLBACK_AVATAR =
+    'data:image/svg+xml;utf8,' +
+    encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+            <rect width="80" height="80" rx="40" fill="#e2e8f0"/>
+            <circle cx="40" cy="31" r="14" fill="#94a3b8"/>
+            <path d="M16 68c4-13 15-19 24-19s20 6 24 19" fill="#94a3b8"/>
+        </svg>`
+    );
+
+function resolveAvatarUrl(rawVal) {
+    if (!rawVal) return FALLBACK_AVATAR;
+    let path = String(rawVal).trim();
+    if (/^(https?:|data:)/i.test(path)) return path;
+
+    path = path.replace(/^\/?(avatars\/)+/i, 'avatars/');
+    if (!path.includes('/') && !path.includes('.')) {
+        const code = path.replace(/^TL(\d)$/i, 'TL0$1').toUpperCase();
+        return `avatars/${code}.jpg`;
+    }
+    if (!path.startsWith('avatars/')) {
+        return `avatars/${path}`;
+    }
+    return path;
+}
+
+function attachSafeImageFallback(imgEl, rawSrc) {
+    if (!imgEl) return;
+    imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = FALLBACK_AVATAR;
+    };
+    imgEl.src = resolveAvatarUrl(rawSrc);
+}
+
 // 1. CÁC HÀM TIỆN ÍCH (Global Scope)
 function parseDecimal(value) {
     if (value === null || value === undefined || value === '') return 0;
@@ -21,17 +59,18 @@ function parseDecimal(value) {
 }
 
 function calculateEstimatedPoints(swim, bike, run) {
-    const sPts = parseDecimal(swim) * 0.008; // 1m = 0.008đ
-    const bPts = parseDecimal(bike) * 0.6;   // 1km = 0.6đ
-    const rPts = parseDecimal(run) * 1.4;    // 1km = 1.4đ
+    const sPts = parseDecimal(swim) * 0.008;
+    const bPts = parseDecimal(bike) * 0.6;
+    const rPts = parseDecimal(run) * 1.4;
     return (sPts + bPts + rPts).toFixed(1);
 }
 
 function normalizeThemeId(themeName) {
     if (!themeName || themeName === 'default') return '1';
-    const num = Number(themeName);
-    if (!Number.isNaN(num) && num >= 1 && num <= 20) {
-        return String(Math.trunc(num));
+    const match = String(themeName).trim().match(/(\d+)/);
+    if (match) {
+        const num = Number(match[1]);
+        if (num >= 1 && num <= 20) return String(num);
     }
     return '1';
 }
@@ -45,9 +84,31 @@ function escapeHtml(text) {
         .replace(/'/g, '&#39;');
 }
 
+function extractThemeValueFromElement(el, fallbackIndex = 0) {
+    if (!el) return String(fallbackIndex + 1);
+    const direct =
+        el.dataset.theme ||
+        el.dataset.themeId ||
+        el.getAttribute('data-theme') ||
+        el.getAttribute('data-theme-id');
+    if (direct) return direct;
+
+    const onclickAttr = el.getAttribute('onclick') || '';
+    const match = onclickAttr.match(/setTheme\(['"]?([^'")]+)['"]?\)/i);
+    if (match && match[1]) return match[1];
+
+    const classMatch = (el.className || '').match(/theme-(\d+)/i);
+    if (classMatch && classMatch[1]) return classMatch[1];
+
+    return String(fallbackIndex + 1);
+}
+
 function setTheme(themeName) {
     const normalized = normalizeThemeId(themeName);
-    localStorage.setItem('app_theme', normalized);
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, normalized);
+    } catch (_) {}
+
     loadThemeCss(normalized);
 
     const dropdown = document.getElementById('themeDropdown');
@@ -57,6 +118,9 @@ function setTheme(themeName) {
 function loadThemeCss(themeName) {
     const safeTheme = normalizeThemeId(themeName);
     document.documentElement.setAttribute('data-theme', safeTheme);
+    if (document.body) {
+        document.body.setAttribute('data-theme', safeTheme);
+    }
 
     let themeLink = document.getElementById('dynamic-theme-css');
     if (!themeLink) {
@@ -66,12 +130,42 @@ function loadThemeCss(themeName) {
         document.head.appendChild(themeLink);
     }
 
-    themeLink.href = `css/theme/${safeTheme}.css`;
+    const targetHref = `css/theme/${safeTheme}.css`;
+    if (themeLink.getAttribute('href') !== targetHref) {
+        themeLink.setAttribute('href', targetHref);
+    }
 
     const currentDot = document.querySelector('.theme-current-color');
     if (currentDot && THEME_PREVIEW_COLORS[safeTheme]) {
         currentDot.style.background = THEME_PREVIEW_COLORS[safeTheme];
     }
+
+    const dropdown = document.getElementById('themeDropdown');
+    if (dropdown) {
+        dropdown.querySelectorAll('button, [data-theme], [data-theme-id], .theme-dot-option').forEach((item, idx) => {
+            const itemTheme = normalizeThemeId(extractThemeValueFromElement(item, idx));
+            item.classList.toggle('active', itemTheme === safeTheme);
+        });
+    }
+}
+
+function applyGlassLevel(level) {
+    const safeLevel = String(Math.min(4, Math.max(0, Number(level) || 2)));
+    if (document.body) {
+        document.body.setAttribute('data-glass-level', safeLevel);
+    }
+    document.documentElement.setAttribute('data-glass-level', safeLevel);
+
+    const badge = document.getElementById('glassLevelBadge');
+    if (badge) badge.textContent = safeLevel;
+
+    document.querySelectorAll('.glass-step-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.level === safeLevel);
+    });
+
+    try {
+        localStorage.setItem(GLASS_STORAGE_KEY, safeLevel);
+    } catch (_) {}
 }
 
 function handleLogout() {
@@ -125,9 +219,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     const normalizedRole = String(currentUser.role || currentUser.role2 || 'MEMBER').trim().toUpperCase();
     currentUser = { ...currentUser, role: normalizedRole };
 
-    const savedTheme = normalizeThemeId(localStorage.getItem('app_theme'));
-    localStorage.setItem('app_theme', savedTheme);
+    const savedTheme = (() => {
+        try {
+            return normalizeThemeId(localStorage.getItem(THEME_STORAGE_KEY));
+        } catch (_) {
+            return '1';
+        }
+    })();
     loadThemeCss(savedTheme);
+
+    const savedGlass = (() => {
+        try {
+            return localStorage.getItem(GLASS_STORAGE_KEY) ?? '2';
+        } catch (_) {
+            return '2';
+        }
+    })();
+    applyGlassLevel(savedGlass);
 
     if (currentUser.role === 'ADMIN') {
         const container = document.getElementById('admin-link-container');
@@ -143,14 +251,48 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const themeBtn = document.getElementById('themeSwitcherBtn');
     const themeDropdown = document.getElementById('themeDropdown');
+    const glassBtn = document.getElementById('glassLevelBtn');
+    const glassDropdown = document.getElementById('glassLevelDropdown');
+
     if (themeBtn && themeDropdown) {
         themeBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             themeDropdown.classList.toggle('show');
+            if (glassDropdown) glassDropdown.classList.remove('show');
         });
-        document.addEventListener('click', () => themeDropdown.classList.remove('show'));
-        themeDropdown.addEventListener('click', (e) => e.stopPropagation());
+        themeDropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const target = e.target.closest('button, [data-theme], [data-theme-id], .theme-dot-option');
+            if (!target) return;
+            const allItems = Array.from(themeDropdown.querySelectorAll('button, [data-theme], [data-theme-id], .theme-dot-option'));
+            const idx = allItems.indexOf(target);
+            setTheme(extractThemeValueFromElement(target, idx >= 0 ? idx : 0));
+        });
     }
+
+    if (glassBtn && glassDropdown) {
+        glassBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            glassDropdown.classList.toggle('show');
+            if (themeDropdown) themeDropdown.classList.remove('show');
+        });
+        glassDropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const stepBtn = e.target.closest('.glass-step-btn');
+            if (!stepBtn) return;
+            applyGlassLevel(stepBtn.dataset.level);
+            glassDropdown.classList.remove('show');
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        if (themeDropdown && !themeDropdown.contains(e.target) && !themeBtn?.contains(e.target)) {
+            themeDropdown.classList.remove('show');
+        }
+        if (glassDropdown && !glassDropdown.contains(e.target) && !glassBtn?.contains(e.target)) {
+            glassDropdown.classList.remove('show');
+        }
+    });
 
     const toggleBtn = document.getElementById('toggleFormBtn');
     const formContainer = document.getElementById('activityFormContainer');
@@ -165,7 +307,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    document.querySelectorAll('.decimal-input').forEach(input => {
+    document.querySelectorAll('.decimal-input').forEach((input) => {
         input.addEventListener('input', function () {
             let cleaned = this.value.replace(/[^0-9.,]/g, '');
             const firstSepIndex = cleaned.search(/[,.]/);
@@ -310,16 +452,16 @@ function renderBasicProfile(user) {
     const userNameEl = document.getElementById('userName');
     const userCodeEl = document.getElementById('userCode');
     const userAvatarEl = document.getElementById('userAvatar');
+    const miniLogoEl = document.querySelector('.mini-logo');
 
     if (userNameEl) userNameEl.innerText = user.name || 'Thành viên';
     if (userCodeEl) userCodeEl.innerText = `Mã số: ${user.id || 'TL--'}`;
 
     if (userAvatarEl && user.id) {
-        userAvatarEl.src = `avatars/avatar/${encodeURIComponent(user.id)}.jpg`;
-        userAvatarEl.onerror = function () {
-            this.onerror = null;
-            this.src = 'avatars/default.jpg';
-        };
+        attachSafeImageFallback(userAvatarEl, user.id);
+    }
+    if (miniLogoEl) {
+        attachSafeImageFallback(miniLogoEl, miniLogoEl.getAttribute('src') || 'avatars/TRILN.png');
     }
 }
 
@@ -355,12 +497,12 @@ async function loadMemberDashboardData(userId) {
         const currentUserName = (document.getElementById('userName')?.innerText || '').trim().toLowerCase();
         const normalizedUserId = String(userId ?? '').trim().toLowerCase();
 
-        const userInRank = response.users?.find(r =>
+        const userInRank = response.users?.find((r) =>
             String(r.id ?? '').trim().toLowerCase() === normalizedUserId ||
             String(r.name ?? '').trim().toLowerCase() === currentUserName
         );
 
-        const myActivities = (response.activities || []).filter(act =>
+        const myActivities = (response.activities || []).filter((act) =>
             String(act.userId ?? act.id ?? '').trim().toLowerCase() === normalizedUserId ||
             (act.name && String(act.name).trim().toLowerCase() === currentUserName)
         );
@@ -411,7 +553,7 @@ async function loadMemberDashboardData(userId) {
             historyLogList.innerHTML = '';
             const sortedPersonal = [...myActivities].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
 
-            sortedPersonal.forEach(act => {
+            sortedPersonal.forEach((act) => {
                 const logItem = document.createElement('div');
                 logItem.className = 'history-item';
 
@@ -483,7 +625,7 @@ async function loadMemberDashboardData(userId) {
             rankingTableBody.innerHTML = '';
 
             const sortedRankings = [...response.users]
-                .filter(user => parseDecimal(user.points) > 0)
+                .filter((user) => parseDecimal(user.points) > 0)
                 .sort((a, b) => parseDecimal(b.points) - parseDecimal(a.points));
 
             if (sortedRankings.length > 0) {
