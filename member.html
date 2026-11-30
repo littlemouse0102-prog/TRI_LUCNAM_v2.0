@@ -19,9 +19,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- CSS Hệ thống & Theme động -->
+    <!-- <link rel="stylesheet" href="css/glass-transparent.css"> -->
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/member.css">
     <link id="dynamic-theme-css" rel="stylesheet" href="">
+    <link rel="stylesheet" href="css/glass-transparent.css">
 
     <style>
         /* --- Nút bấm toggle Cập nhật kết quả --- */
@@ -119,7 +121,36 @@
                 <img src="avatars/TRILN.png" alt="Logo" class="mini-logo" onerror="this.onerror=null;this.src='avatars/default.png'">
                 <span class="brand-name">TRIATHLON LỤC NAM</span>
             </div>
-
+            <div class="header-controls">
+            <!-- Nút 5 nấc độ trong suốt -->
+            <div class="glass-container">
+                <button type="button" id="glassLevelBtn" class="glass-switcher-btn" title="Độ trong suốt">
+                <i class="fa-solid fa-droplet"></i>
+                <span id="glassLevelBadge" class="glass-level-badge">2</span>
+                </button>
+                <div id="glassLevelDropdown" class="glass-dropdown">
+                <button type="button" class="glass-step-btn" data-level="0">
+                    <span>Nấc 0</span>
+                    <small>Trong suốt nhất</small>
+                </button>
+                <button type="button" class="glass-step-btn" data-level="1">
+                    <span>Nấc 1</span>
+                    <small>Kính nhẹ</small>
+                </button>
+                <button type="button" class="glass-step-btn" data-level="2">
+                    <span>Nấc 2</span>
+                    <small>Cân bằng (mặc định)</small>
+                </button>
+                <button type="button" class="glass-step-btn" data-level="3">
+                    <span>Nấc 3</span>
+                    <small>Dễ đọc hơn</small>
+                </button>
+                <button type="button" class="glass-step-btn" data-level="4">
+                    <span>Nấc 4</span>
+                    <small>Bỏ trong suốt</small>
+                </button>
+                </div>
+            </div>
             <div class="header-right">
                 <div class="theme-container">
                     <button id="themeSwitcherBtn" class="theme-switcher-btn" type="button" title="Đổi màu giao diện">
