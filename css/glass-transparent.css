@@ -1,0 +1,371 @@
+/* ==========================================================================
+   TRIATHLON LỤC NAM - 5 NẤC KÍNH TRONG SUỐT (css/glass-transparent.css)
+   0 = Trong suốt nhất | 1 = Kính nhẹ | 2 = Cân bằng | 3 = Dễ đọc | 4 = Rõ nét
+   ========================================================================== */
+
+:root,
+html,
+body {
+  --glass-r: 255;
+  --glass-g: 255;
+  --glass-b: 255;
+
+  --glass-a: 0.44;
+  --glass-a-strong: 0.62;
+  --glass-a-subtle: 0.24;
+  --glass-a-input: 0.55;
+
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-blur: blur(22px) saturate(185%);
+  --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* 6 nấc độ trong suốt: 0 = trong suốt hoàn toàn | 5 = bỏ độ trong suốt (đặc 100%) */
+html[data-glass-level="0"],
+body[data-glass-level="0"] {
+  --glass-a: 0;
+  --glass-a-strong: 0;
+  --glass-a-subtle: 0;
+  --glass-a-input: 0;
+}
+
+html[data-glass-level="1"],
+body[data-glass-level="1"] {
+  --glass-a: 0.18;
+  --glass-a-strong: 0.30;
+  --glass-a-subtle: 0.08;
+  --glass-a-input: 0.25;
+}
+
+html[data-glass-level="2"],
+body[data-glass-level="2"] {
+  --glass-a: 0.36;
+  --glass-a-strong: 0.52;
+  --glass-a-subtle: 0.18;
+  --glass-a-input: 0.45;
+}
+
+html[data-glass-level="3"],
+body[data-glass-level="3"] {
+  --glass-a: 0.58;
+  --glass-a-strong: 0.74;
+  --glass-a-subtle: 0.36;
+  --glass-a-input: 0.68;
+}
+
+html[data-glass-level="4"],
+body[data-glass-level="4"] {
+  --glass-a: 0.80;
+  --glass-a-strong: 0.90;
+  --glass-a-subtle: 0.60;
+  --glass-a-input: 0.86;
+}
+
+html[data-glass-level="5"],
+body[data-glass-level="5"] {
+  --glass-a: 1;
+  --glass-a-strong: 1;
+  --glass-a-subtle: 1;
+  --glass-a-input: 1;
+}
+
+/* Nấc 0: bỏ luôn blur để nhìn xuyên nền sạch nhất */
+html[data-glass-level="0"] .app-container,
+body[data-glass-level="0"] .app-container,
+html[data-glass-level="0"] .profile-card,
+body[data-glass-level="0"] .profile-card,
+html[data-glass-level="0"] .styled-form,
+body[data-glass-level="0"] .styled-form,
+html[data-glass-level="0"] .tab-content,
+body[data-glass-level="0"] .tab-content,
+html[data-glass-level="0"] .ranking-table-container,
+body[data-glass-level="0"] .ranking-table-container,
+html[data-glass-level="0"] .suggestion-section,
+body[data-glass-level="0"] .suggestion-section {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Nấc 5: trả lại nền đặc chuẩn của theme, bỏ hiệu ứng kính mờ */
+html[data-glass-level="5"] .app-container,
+body[data-glass-level="5"] .app-container {
+  background-color: var(--apple-bg, var(--background, #f2f2f7)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-glass-level="5"] .app-header,
+body[data-glass-level="5"] .app-header,
+html[data-glass-level="5"] .bottom-nav,
+body[data-glass-level="5"] .bottom-nav {
+  background-color: var(--apple-elevated, var(--white, #ffffff)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-glass-level="5"] .profile-card,
+body[data-glass-level="5"] .profile-card,
+html[data-glass-level="5"] .activity-form-container,
+body[data-glass-level="5"] .activity-form-container,
+html[data-glass-level="5"] .styled-form,
+body[data-glass-level="5"] .styled-form,
+html[data-glass-level="5"] .tab-content,
+body[data-glass-level="5"] .tab-content,
+html[data-glass-level="5"] .ranking-table-container,
+body[data-glass-level="5"] .ranking-table-container,
+html[data-glass-level="5"] .suggestion-section,
+body[data-glass-level="5"] .suggestion-section,
+html[data-glass-level="5"] .btn-logout,
+body[data-glass-level="5"] .btn-logout,
+html[data-glass-level="5"] .modal-content,
+body[data-glass-level="5"] .modal-content {
+  background-color: var(--apple-elevated, var(--white, #ffffff)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-glass-level="5"] .badge,
+body[data-glass-level="5"] .badge,
+html[data-glass-level="5"] .suggestion-goal-box,
+body[data-glass-level="5"] .suggestion-goal-box,
+html[data-glass-level="5"] .training-suggestion-box,
+body[data-glass-level="5"] .training-suggestion-box,
+html[data-glass-level="5"] .history-item,
+body[data-glass-level="5"] .history-item,
+html[data-glass-level="5"] .activity-item,
+body[data-glass-level="5"] .activity-item {
+  background-color: var(--apple-secondary-fill, rgba(120, 120, 128, 0.12)) !important;
+}
+
+html[data-glass-level="5"] input,
+body[data-glass-level="5"] input,
+html[data-glass-level="5"] select,
+body[data-glass-level="5"] select,
+html[data-glass-level="5"] textarea,
+body[data-glass-level="5"] textarea {
+  background-color: var(--apple-elevated, var(--white, #ffffff)) !important;
+}
+
+/* Theme tối (17 OLED, 19 Dracula) */
+html[data-theme="17"],
+body[data-theme="17"],
+html[data-theme="19"],
+body[data-theme="19"] {
+  --glass-r: 24;
+  --glass-g: 24;
+  --glass-b: 30;
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Nền gradient chiều sâu ăn theo màu chủ đạo của theme */
+body {
+  background:
+    radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--primary, #059669) 28%, transparent), transparent 46%),
+    radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--secondary, #0284c7) 24%, transparent), transparent 48%),
+    radial-gradient(circle at 50% 92%, color-mix(in srgb, var(--primary, #059669) 20%, transparent), transparent 52%),
+    var(--apple-bg, var(--light, #eef2f6)) !important;
+}
+
+.app-container,
+.app-shell,
+.mobile-container,
+.main-container,
+.container {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a-subtle)) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-left: 0.5px solid var(--glass-border);
+  border-right: 0.5px solid var(--glass-border);
+  transition: background-color 0.22s ease;
+}
+
+/* Header & Bottom Nav */
+header,
+.app-header,
+.top-header,
+.feed-header,
+.app-header-strava,
+.fb-header,
+.bottom-nav {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a-strong)) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  border-color: var(--glass-border) !important;
+  transition: background-color 0.22s ease;
+}
+
+/* Thẻ nội dung chính */
+.card,
+.stat-card,
+.profile-card,
+.admin-card,
+.post-card,
+.composer-card,
+.activity-card,
+.ranking-card,
+.section-card,
+.modal-content,
+.modal-box,
+.activity-form-container,
+.styled-form,
+.tab-content,
+.ranking-table-container,
+.suggestion-section,
+.btn-logout,
+.mini-card,
+.podium-card,
+.row-item,
+.athlete-item,
+.registration-status-card,
+.challenge-info-card,
+.challenge-banner-card,
+.members-carousel-card,
+.strava-card,
+.profile-section,
+#profile-bio-section,
+#activityLogsRows {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a)) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: background-color 0.22s ease;
+}
+
+/* Ô phụ & danh sách bên trong */
+.badge,
+.suggestion-goal-box,
+.training-suggestion-box,
+.history-item,
+.activity-item,
+.search-box,
+.search-activity-box,
+.total-achievement-banner,
+.metrics-grid,
+.achievement-card-item,
+#activityLogsRows .row-item,
+#activityLogsRows .row-details,
+.comment-bubble {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a-subtle)) !important;
+  border-color: var(--glass-border) !important;
+  transition: background-color 0.22s ease;
+}
+
+.ranking-table th,
+.ranking-header-row {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a-strong)) !important;
+}
+
+/* Ô nhập liệu */
+input,
+select,
+textarea,
+.decimal-input,
+.comment-input,
+.horizontal-inputs-grid input,
+.ranking-filter-bar input,
+.ranking-filter-bar select,
+.form-group input,
+.form-group select {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a-input)) !important;
+  border: 0.5px solid var(--glass-border) !important;
+}
+
+/* Thanh Segmented Tab */
+.tab-navigation,
+.tabs-scroll,
+.strava-main-tabs,
+.sub-tab-navigation {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a-subtle)) !important;
+  border: 0.5px solid var(--glass-border) !important;
+}
+
+.tab-btn.active,
+.tabs-scroll .tab-btn.active,
+.main-tab-btn.active,
+.sub-tab-btn.active {
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a-strong)) !important;
+}
+
+/* Cụm nút 5 nấc trên header */
+.glass-container {
+  position: relative;
+}
+
+.glass-switcher-btn {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 0.5px solid var(--glass-border);
+  background-color: rgba(var(--glass-r), var(--glass-g), var(--glass-b), var(--glass-a-strong));
+  color: var(--text-main, #1c1c1e);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.glass-level-badge {
+  background: var(--primary, #059669);
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+}
+
+.glass-dropdown {
+  position: absolute;
+  right: 0;
+  top: 38px;
+  width: 196px;
+  padding: 6px;
+  border-radius: 16px;
+  border: 0.5px solid var(--glass-border);
+  background: var(--apple-elevated, rgba(255, 255, 255, 0.96));
+  backdrop-filter: saturate(190%) blur(22px);
+  -webkit-backdrop-filter: saturate(190%) blur(22px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 1001;
+}
+
+.glass-dropdown.show {
+  display: flex;
+}
+
+.glass-step-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  border-radius: 11px;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main, #1c1c1e);
+  cursor: pointer;
+}
+
+.glass-step-btn small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted, #636366);
+}
+
+.glass-step-btn.active {
+  background: var(--primary, #059669);
+  color: #ffffff;
+}
+
+.glass-step-btn.active small {
+  color: rgba(255, 255, 255, 0.85);
+}
