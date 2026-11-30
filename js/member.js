@@ -30,14 +30,25 @@ function resolveAvatarUrl(rawVal) {
     let path = String(rawVal).trim();
     if (/^(https?:|data:)/i.test(path)) return path;
 
-    path = path.replace(/^\/?(avatars\/)+/i, 'avatars/');
-    if (!path.includes('/') && !path.includes('.')) {
-        const code = path.replace(/^TL(\d)$/i, 'TL0$1').toUpperCase();
-        return `avatars/${code}.jpg`;
-    }
-    if (!path.startsWith('avatars/')) {
+    path = path.replace(/^\/+/, '');
+
+    // Nếu là tên file ảnh trực tiếp (vd: triln.png, TRILN.png, default.png) -> nằm ở avatars/
+    if (!path.includes('/') && /\.(png|jpe?g|webp|gif|svg)$/i.test(path)) {
+        if (/^triln\.png$/i.test(path)) return 'avatars/triln.png';
         return `avatars/${path}`;
     }
+
+    // Nếu chỉ là mã thành viên (vd: TL3, TL03) -> nằm ở avatars/avatar/
+    if (!path.includes('/')) {
+        const code = path.replace(/^TL0+(\d+)$/i, 'TL$1').toUpperCase();
+        return `avatars/avatar/${code}.jpg`;
+    }
+
+    // Nếu đang ở dạng avatars/TL3.jpg -> đổi thành avatars/avatar/TL3.jpg
+    if (/^avatars\/[^/]+$/i.test(path) && !/^(triln|default)\./i.test(path.replace(/^avatars\//i, ''))) {
+        return path.replace(/^avatars\//i, 'avatars/avatar/');
+    }
+
     return path;
 }
 
@@ -73,6 +84,13 @@ function normalizeThemeId(themeName) {
         if (num >= 1 && num <= 20) return String(num);
     }
     return '1';
+}
+
+function normalizeGlassLevel(level) {
+    if (level === null || level === undefined || level === '') return '2';
+    const num = Number(level);
+    if (Number.isNaN(num)) return '2';
+    return String(Math.min(5, Math.max(0, Math.trunc(num))));
 }
 
 function escapeHtml(text) {
@@ -149,12 +167,25 @@ function loadThemeCss(themeName) {
     }
 }
 
-function applyGlassLevel(level) {
-    const safeLevel = String(Math.min(4, Math.max(0, Number(level) || 2)));
+function loadGlassCss(level) {
+    const safeLevel = normalizeGlassLevel(level);
+    document.documentElement.setAttribute('data-glass-level', safeLevel);
     if (document.body) {
         document.body.setAttribute('data-glass-level', safeLevel);
     }
-    document.documentElement.setAttribute('data-glass-level', safeLevel);
+
+    let glassLink = document.getElementById('dynamic-glass-css');
+    if (!glassLink) {
+        glassLink = document.createElement('link');
+        glassLink.id = 'dynamic-glass-css';
+        glassLink.rel = 'stylesheet';
+        document.head.appendChild(glassLink);
+    }
+
+    const targetHref = 'css/glass-transparent.css';
+    if (glassLink.getAttribute('href') !== targetHref) {
+        glassLink.setAttribute('href', targetHref);
+    }
 
     const badge = document.getElementById('glassLevelBadge');
     if (badge) badge.textContent = safeLevel;
@@ -162,11 +193,52 @@ function applyGlassLevel(level) {
     document.querySelectorAll('.glass-step-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.level === safeLevel);
     });
+}
 
+function setGlassLevel(level) {
+    const safeLevel = normalizeGlassLevel(level);
     try {
         localStorage.setItem(GLASS_STORAGE_KEY, safeLevel);
     } catch (_) {}
+
+    loadGlassCss(safeLevel);
+
+    const dropdown = document.getElementById('glassLevelDropdown');
+    if (dropdown) dropdown.classList.remove('show');
 }
+
+// Giữ alias tương thích nếu nơi khác gọi applyGlassLevel
+function applyGlassLevel(level) {
+    setGlassLevel(level);
+}
+
+// Đồng bộ theme & độ trong suốt ngay lập tức và khi đổi ở trang/tab khác
+(function initAppearanceSync() {
+    const syncAll = () => {
+        let savedTheme = '1';
+        let savedGlass = '2';
+        try {
+            savedTheme = normalizeThemeId(localStorage.getItem(THEME_STORAGE_KEY));
+            savedGlass = normalizeGlassLevel(localStorage.getItem(GLASS_STORAGE_KEY) ?? '2');
+        } catch (_) {}
+        loadThemeCss(savedTheme);
+        loadGlassCss(savedGlass);
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncAll);
+    } else {
+        syncAll();
+    }
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === THEME_STORAGE_KEY) {
+            loadThemeCss(e.newValue);
+        } else if (e.key === GLASS_STORAGE_KEY) {
+            loadGlassCss(e.newValue);
+        }
+    });
+})();
 
 function handleLogout() {
     localStorage.clear();
@@ -230,12 +302,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const savedGlass = (() => {
         try {
-            return localStorage.getItem(GLASS_STORAGE_KEY) ?? '2';
+            return normalizeGlassLevel(localStorage.getItem(GLASS_STORAGE_KEY) ?? '2');
         } catch (_) {
             return '2';
         }
     })();
-    applyGlassLevel(savedGlass);
+    loadGlassCss(savedGlass);
 
     if (currentUser.role === 'ADMIN') {
         const container = document.getElementById('admin-link-container');
@@ -280,8 +352,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             e.stopPropagation();
             const stepBtn = e.target.closest('.glass-step-btn');
             if (!stepBtn) return;
-            applyGlassLevel(stepBtn.dataset.level);
-            glassDropdown.classList.remove('show');
+            setGlassLevel(stepBtn.dataset.level);
         });
     }
 
