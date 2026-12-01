@@ -1,0 +1,23 @@
+/* Zinc Minimal — Apple Style */
+:root {
+  --primary: #18181b;
+  --primary-hover: #27272a;
+  --primary-light: #f4f4f5;
+  --secondary: #52525b;
+  --dark: #09090b;
+  --light: #fafafa;
+  --white: #ffffff;
+  --border: #e4e4e7;
+  --text-main: #09090b;
+  --text-muted: #71717a;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --warning: #d97706;
+
+  --apple-bg: #f2f2f7;
+  --apple-elevated: #ffffff;
+  --apple-glass: rgba(255, 255, 255, 0.8);
+  --apple-glass-strong: rgba(249, 249, 251, 0.9);
+  --apple-separator: rgba(24, 24, 27, 0.14);
+  --apple-secondary-fill: rgba(113, 113, 122, 0.12);
+}

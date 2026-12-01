@@ -1,0 +1,347 @@
+/* ==========================================================================
+   TRIATHLON LỤC NAM - APPLE WALL / TROPHY CABINET STYLESHEET (wall.css)
+   Khung 430px • Floating Glass Controls • Zoom Modal Caption
+   ========================================================================== */
+
+:root {
+  --primary: #059669;
+  --primary-hover: #047857;
+  --dark: #064e3b;
+  --light: #ecfdf5;
+  --white: #ffffff;
+  --background: #f2f2f7;
+  --border: rgba(60, 60, 67, 0.14);
+  --text-main: #1c1c1e;
+  --text-muted: #636366;
+  --amber: #f59e0b;
+  --danger: #ff3b30;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font-family: inherit; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  background-color: var(--background);
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+  touch-action: pan-y;
+  overflow-y: auto;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--background);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+  overflow-x: hidden;
+  margin: 0 auto;
+  padding-bottom: 66px;
+}
+
+.achievement-cabinet {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: #181c24;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center top;
+  flex: 1;
+  transition: background-image 0.35s ease-in-out;
+}
+
+/* --- Ô chứa cúp / huy chương trên tủ --- */
+.cup-slot {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateX(-50%);
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(75%) brightness(0.88) drop-shadow(0 0 0 rgba(255, 224, 130, 0));
+  transition:
+    transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+    filter 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform, filter;
+}
+
+/* Chỉ vào (PC) hoặc chạm bật (.is-revealed): hiện màu, sáng viền xung quanh và phóng to nhẹ */
+.cup-slot:hover,
+.cup-slot.is-revealed {
+  z-index: 20;
+}
+
+.cup-slot:hover .avatar-img,
+.cup-slot.is-revealed .avatar-img {
+  transform: scale(1.12);
+  filter:
+    grayscale(0%)
+    brightness(1.08)
+    drop-shadow(0 0 7px rgba(255, 238, 175, 0.88))
+    drop-shadow(0 0 18px rgba(245, 158, 11, 0.48));
+}
+
+/* Lớp ánh sáng bóng lướt qua bám theo hình dáng PNG */
+.avatar-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  -webkit-mask-image: var(--png-mask);
+  mask-image: var(--png-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: opacity 0.25s ease;
+}
+
+.avatar-shine::before {
+  content: "";
+  position: absolute;
+  top: -55%;
+  left: -55%;
+  width: 210%;
+  height: 210%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.22) 45%,
+    rgba(255, 252, 232, 0.95) 50%,
+    rgba(255, 255, 255, 0.22) 55%,
+    transparent 62%
+  );
+  transform: translate3d(-45%, -12%, 0);
+  will-change: transform;
+}
+
+.cup-slot:hover .avatar-shine,
+.cup-slot.is-revealed .avatar-shine,
+.is-full-screen .avatar-shine {
+  opacity: 1;
+}
+
+.cup-slot:hover .avatar-shine::before,
+.cup-slot.is-revealed .avatar-shine::before,
+.is-full-screen .avatar-shine::before {
+  animation: cupGlossSweep 1.6s ease-in-out infinite;
+}
+
+.is-full-screen .avatar-shine {
+  inset: 18px;
+}
+
+@keyframes cupGlossSweep {
+  0% {
+    transform: translate3d(-45%, -12%, 0);
+  }
+  70%, 100% {
+    transform: translate3d(45%, 12%, 0);
+  }
+}
+
+/* Đang trượt đổi chỗ theo vòng tròn: chỉ chuyển động mượt, không tự sáng lên */
+.avatar-img.is-orbiting {
+  transition: transform 2.6s cubic-bezier(0.37, 0, 0.63, 1) !important;
+  z-index: 30;
+}
+
+/* --- 9 Cabinet Slots --- */
+.top-left {
+  top: 150px;
+  left: 21%;
+}
+
+.top-center {
+  top: 100px;
+  left: 50%;
+}
+
+.top-right {
+  top: 150px;
+  left: 79%;
+}
+
+.mid-left {
+  top: 275px;
+  left: 14%;
+}
+
+.mid-center {
+  top: 275px;
+  left: 50%;
+}
+
+.mid-right {
+  top: 275px;
+  left: 86%;
+}
+
+.bot-left {
+  top: 410px;
+  left: 21%;
+}
+
+.bot-center {
+  top: 410px;
+  left: 50%;
+}
+
+.bot-right {
+  top: 410px;
+  left: 79%;
+}
+
+/* --- Fullscreen Zoom --- */
+.is-full-screen {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 88% !important;
+  max-width: 350px !important;
+  height: auto !important;
+  z-index: 99999 !important;
+  background-color: transparent !important;
+  padding: 18px;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  cursor: zoom-out;
+}
+
+.is-full-screen .avatar-img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 68vh !important;
+  object-fit: contain;
+  filter:
+    grayscale(0%)
+    brightness(1.06)
+    drop-shadow(0 0 10px rgba(255, 238, 175, 0.82))
+    drop-shadow(0 0 24px rgba(245, 158, 11, 0.44));
+}
+
+/* --- Glass Pill Controls --- */
+.back-btn,
+.change-bg-btn {
+  position: absolute !important;
+  top: 16px !important;
+  height: 36px;
+  background-color: rgba(28, 28, 30, 0.45) !important;
+  backdrop-filter: saturate(170%) blur(14px) !important;
+  -webkit-backdrop-filter: saturate(170%) blur(14px);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 9999 !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.28) !important;
+  cursor: pointer;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-btn {
+  left: 16px !important;
+  padding: 0 14px;
+}
+
+.change-bg-btn {
+  right: 16px !important;
+  padding: 0 13px;
+  gap: 6px;
+}
+
+.loading-spinner {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.loading-spinner::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top: 2.5px solid #ffffff;
+  border-radius: 50%;
+  animation: wallSpin 0.8s linear infinite;
+}
+
+@keyframes wallSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cmt-overlay {
+  display: none;
+  pointer-events: none;
+}
+
+.is-full-screen .cmt-overlay {
+  display: block !important;
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(28, 28, 30, 0.82) !important;
+  backdrop-filter: blur(12px);
+  padding: 8px 12px;
+  border-radius: 12px;
+  z-index: 100001;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cup-slot,
+  .avatar-img,
+  .achievement-cabinet,
+  .avatar-shine,
+  .avatar-shine::before {
+    transition: none;
+    animation: none;
+  }
+}

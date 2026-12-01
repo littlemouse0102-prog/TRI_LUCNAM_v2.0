@@ -1,0 +1,90 @@
+/* css/member-extra.css - phần CSS trước đây nằm trong <style> của member.html
+   (có thể dán gộp vào css/member.css rồi bỏ link này) */
+
+/* --- Nút toggle cập nhật kết quả --- */
+.toggle-form-btn {
+    width: 100%;
+    background-color: var(--primary, #059669);
+    color: #fff;
+    border: none;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--primary, #059669) 20%, transparent);
+    transition: opacity .3s, transform .3s, box-shadow .3s;
+}
+.toggle-form-btn:hover { opacity: .95; transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--primary, #059669) 30%, transparent); }
+.toggle-icon { transition: transform .3s; }
+.toggle-form-btn.active .toggle-icon { transform: rotate(180deg); }
+
+.activity-form-container {
+    margin-top: 12px;
+    background: var(--white, #fff);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border, #E2E8F0);
+    animation: fadeIn .3s ease-in-out;
+}
+#activityForm .submit-btn { width: 100%; }
+#activityForm .input-tip { display: block; margin-bottom: 12px; text-align: center; color: #64748b; font-size: 11px; }
+
+/* --- 3 ô Bơi / Đạp / Chạy nằm ngang --- */
+.horizontal-inputs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.horizontal-inputs-grid .input-group { margin-bottom: 0; }
+.horizontal-inputs-grid label {
+    display: block; font-size: 11px; font-weight: 600; margin-bottom: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.horizontal-inputs-grid input {
+    width: 100%; padding: 8px 6px; font-size: 13px; text-align: center;
+    border: 1px solid var(--border, #cbd5e1); border-radius: 6px; outline: none; box-sizing: border-box;
+}
+.horizontal-inputs-grid input:focus { border-color: var(--primary, #059669); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary, #059669) 15%, transparent); }
+.horizontal-inputs-grid input::placeholder { font-size: 11px; color: #94a3b8; }
+
+/* --- Chấm màu theme (màu lấy từ --c trong HTML) --- */
+.theme-dot-option { background-color: var(--c); }
+
+/* --- Chiều cao tối thiểu tránh giật layout khi tải dữ liệu --- */
+.min-h-140 { min-height: 140px; }
+.min-h-180 { min-height: 180px; }
+
+/* --- Popup chi tiết buổi tập (display:none ban đầu để inline cho JS bật/tắt) --- */
+#detailModal {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 9999;
+    justify-content: center; align-items: center;
+}
+#detailModal .modal-content {
+    background: var(--white, #fff); padding: 20px; border-radius: 12px;
+    width: 90%; max-width: 400px; box-shadow: 0 4px 15px rgba(0, 0, 0, .2);
+}
+#detailModal h3 { margin: 0 0 15px; color: var(--primary, #2e7d32); font-size: 18px; }
+#detailModal .dm-field { margin-bottom: 12px; }
+#detailModal .dm-field:last-of-type { margin-bottom: 20px; }
+#detailModal label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 5px; }
+#detailModal select,
+#detailModal input,
+#detailModal textarea { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
+#detailModal textarea { height: 60px; resize: none; }
+#detailModal .dm-actions { text-align: right; }
+#detailModal .dm-actions button { padding: 8px 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+#btnCancelDetail { margin-right: 5px; background: #e0e0e0; }
+#btnSubmitDetail { background: var(--primary, #2e7d32); color: #fff; }
+
+/* Lịch sử & bảng xếp hạng (render từ member.js) */
+.log-date { font-weight: 600; display: block; font-size: 11px; margin-bottom: 4px; }
+.log-metrics { color: var(--text-muted); font-size: 12px; font-weight: 500; }
+.pts-badge { font-weight: 700; color: var(--primary); background-color: var(--light); padding: 4px 10px; border-radius: 20px; font-size: 12px; }
+.is-busy { opacity: .6; cursor: not-allowed; }
+.empty-log.error { color: var(--danger); }
+.rank-row { border-bottom: 1px solid var(--border); }
+.rank-row.me { background-color: var(--light); font-weight: 600; }
+.rk-num { text-align: center; font-weight: 700; padding: 10px 8px; }
+.rk-name { padding: 10px 8px; color: var(--text-main); }
+.rk-pts { text-align: right; color: var(--primary); font-weight: 700; padding: 10px 8px; }
+.rk-cup { text-align: center; padding: 10px 8px; }
