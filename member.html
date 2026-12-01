@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thành Viên - TRIATHLON LỤC NAM</title>
+    <link rel="icon" type="image/png" href="avatars/TRILN.png">
+    <link rel="apple-touch-icon" href="avatars/TRILN.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Triathlon Lục Nam">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/member.css">
+    <link rel="stylesheet" href="css/member-extra.css">
+    <link id="dynamic-theme-css" rel="stylesheet" href="">
+    <link id="dynamic-glass-css" rel="stylesheet" href="css/glass-transparent.css">
+
+    <!-- Áp theme ngay khi tải trang (tránh nháy màu mặc định) -->
+    <script>
+        function loadThemeCss(n) {
+            var l = document.getElementById('dynamic-theme-css');
+            if (!l) { l = document.createElement('link'); l.id = 'dynamic-theme-css'; l.rel = 'stylesheet'; document.head.appendChild(l); }
+            l.href = (!n || n === 'default') ? '' : 'css/theme/' + n + '.css';
+        }
+        try { var t = localStorage.getItem('app_theme'); if (t) loadThemeCss(t); } catch (e) {}
+    </script>
+</head>
+<body>
+
+    <div class="app-container animate-fade-in">
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-left">
+                <img src="avatars/TRILN.png" alt="Logo" class="mini-logo" onerror="this.onerror=null;this.src='avatars/default.png'">
+                <span class="brand-name">TRIATHLON LỤC NAM</span>
+            </div>
+            <div class="header-controls">
+                <!-- Độ trong suốt 5 nấc -->
+                <div class="glass-container">
+                    <button type="button" id="glassLevelBtn" class="glass-switcher-btn" title="Độ trong suốt">
+                        <i class="fa-solid fa-droplet"></i>
+                        <span id="glassLevelBadge" class="glass-level-badge">2</span>
+                    </button>
+                    <div id="glassLevelDropdown" class="glass-dropdown">
+                        <button type="button" class="glass-step-btn" data-level="0"><span>L1</span><small>0%</small></button>
+                        <button type="button" class="glass-step-btn" data-level="1"><span>L2</span><small>25%</small></button>
+                        <button type="button" class="glass-step-btn" data-level="2"><span>L3</span><small>50%</small></button>
+                        <button type="button" class="glass-step-btn" data-level="3"><span>L4</span><small>75%</small></button>
+                        <button type="button" class="glass-step-btn" data-level="4"><span>L5</span><small>100%</small></button>
+                    </div>
+                </div>
+
+                <!-- Chọn theme (click xử lý bằng event delegation ở cuối trang) -->
+                <div class="header-right">
+                    <div class="theme-container">
+                        <button id="themeSwitcherBtn" class="theme-switcher-btn" type="button" title="Đổi màu giao diện">
+                            <span class="theme-current-color"></span>
+                        </button>
+                        <div id="themeDropdown" class="theme-dropdown">
+                            <button type="button" class="theme-dot-option" data-theme="1"  style="--c:#71717a" title="Theme 1 (Zinc Default)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="2"  style="--c:#475569" title="Theme 2 (Slate Modern)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="3"  style="--c:#059669" title="Theme 3 (Emerald Forest)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="4"  style="--c:#4f46e5" title="Theme 4 (Indigo Vibrant)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="5"  style="--c:#7c3aed" title="Theme 5 (Violet Dream)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="6"  style="--c:#e11d48" title="Theme 6 (Rose Executive)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="7"  style="--c:#d97706" title="Theme 7 (Amber Warmth)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="8"  style="--c:#0891b2" title="Theme 8 (Cyan Tech)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="9"  style="--c:#0284c7" title="Theme 9 (Sky Breeze)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="10" style="--c:#0d9488" title="Theme 10 (Teal Mint)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="11" style="--c:#c026d3" title="Theme 11 (Fuchsia Chic)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="12" style="--c:#65a30d" title="Theme 12 (Lime Fresh)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="13" style="--c:#ea580c" title="Theme 13 (Orange Sunset)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="14" style="--c:#dc2626" title="Theme 14 (Red Crimson)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="15" style="--c:#ca8a04" title="Theme 15 (Yellow Gold)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="16" style="--c:#9333ea" title="Theme 16 (Purple Royal)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="17" style="--c:#0f172a" title="Theme 17 (Dark Mode OLED)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="18" style="--c:#3b82f6" title="Theme 18 (Nord Frost)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="19" style="--c:#581c87" title="Theme 19 (Dracula Dark)"></button>
+                            <button type="button" class="theme-dot-option" data-theme="20" style="--c:#78350f" title="Theme 20 (Sepia Vintage)"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content">
+
+            <!-- HỒ SƠ TÓM TẮT -->
+            <section class="profile-card">
+                <div class="profile-main">
+                    <img id="userAvatar" src="avatars/default.png" alt="Avatar" class="profile-avatar" onerror="this.onerror=null;this.src='avatars/default.png'">
+                    <div class="profile-info">
+                        <h3 id="userName">Đang tải...</h3>
+                        <p id="userCode">Mã số: --</p>
+                    </div>
+                </div>
+                <div class="profile-badges">
+                    <div class="badge"><span class="badge-label">Hạng</span><span id="userGlobalRank" class="badge-value">#--</span></div>
+                    <div class="badge"><span class="badge-label">Điểm IM</span><span id="userTotalScore" class="badge-value highlight">--đ</span></div>
+                    <div class="badge"><span class="badge-label">Danh hiệu</span><span id="userCups" class="badge-value amber">-- 🏆</span></div>
+                    <div class="badge"><span class="badge-label">Lệch</span><span id="userDeviation" class="badge-value highlight">--</span></div>
+                    <div class="badge"><span class="badge-label">Bơi (km)</span><span id="userTotalSwim" class="badge-value">0</span></div>
+                    <div class="badge"><span class="badge-label">Đạp (km)</span><span id="userTotalBike" class="badge-value">0</span></div>
+                    <div class="badge"><span class="badge-label">Chạy (km)</span><span id="userTotalRun" class="badge-value">0</span></div>
+                </div>
+            </section>
+
+            <!-- FORM CẬP NHẬT THÀNH TÍCH -->
+            <section class="form-section">
+                <button type="button" id="toggleFormBtn" class="toggle-form-btn">
+                    <span class="toggle-btn-text"><i class="fa-solid fa-pen-to-square"></i> Cập nhật kết quả hôm nay</span>
+                    <i class="fa-solid fa-chevron-down toggle-icon" id="toggleIcon"></i>
+                </button>
+
+                <div id="activityFormContainer" class="activity-form-container" style="display:none">
+                    <form id="activityForm" class="styled-form">
+                        <div class="horizontal-inputs-grid">
+                            <div class="input-group">
+                                <label for="swimInput">🏊 Bơi (Mét)</label>
+                                <input type="number" id="swimInput" placeholder="1500" min="0" step="1" inputmode="numeric">
+                            </div>
+                            <div class="input-group">
+                                <label for="bikeInput">🚴 Đạp (Km)</label>
+                                <input type="text" class="decimal-input" id="bikeInput" placeholder="40,5" inputmode="decimal">
+                            </div>
+                            <div class="input-group">
+                                <label for="runInput">🏃 Chạy (Km)</label>
+                                <input type="text" class="decimal-input" id="runInput" placeholder="10,5" inputmode="decimal">
+                            </div>
+                        </div>
+
+                        <small class="input-tip">Quy đổi: Bơi (100m=0,8đ) | Đạp (1km=0,6đ) | Chạy (1km=1,4đ)</small>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Gửi Thành Tích
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- NHẬT KÝ: CÁ NHÂN / TEAM -->
+            <section class="dashboard-section">
+                <div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> NHẬT KÝ TẬP LUYỆN CÁ NHÂN</div>
+
+                <div class="tab-navigation">
+                    <button type="button" class="tab-btn active" onclick="switchActivityTab('personal')" id="btnTabPersonal">Cá nhân</button>
+                    <button type="button" class="tab-btn" onclick="switchActivityTab('team')" id="btnTabTeam">Team</button>
+                </div>
+
+                <div id="tabContentPersonal" class="tab-content">
+                    <div id="historyLogList" class="history-list min-h-140">
+                        <div class="empty-log">Đang tải nhật ký từ hệ thống...</div>
+                    </div>
+                </div>
+
+                <div id="tabContentTeam" class="tab-content tab-content-team">
+                    <div class="section-title"><i class="fa-solid fa-users"></i> HOẠT ĐỘNG GẦN ĐÂY CỦA TEAM</div>
+                    <div class="admin-card-container">
+                        <div class="scroll-viewport min-h-140" id="activityList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BẢNG XẾP HẠNG -->
+            <section class="dashboard-section">
+                <div class="section-title"><i class="fa-solid fa-trophy"></i> Bảng xếp hạng</div>
+                <div class="ranking-table-container tab-content ranking-container-pad min-h-180">
+                    <table class="ranking-table">
+                        <thead>
+                            <tr class="ranking-header-row">
+                                <th class="rank-col-num">Hạng</th>
+                                <th class="rank-col-name">Thành viên</th>
+                                <th class="rank-col-score">Điểm</th>
+                                <th class="rank-col-trophy"><i class="fa-solid fa-trophy"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingTableBody">
+                            <tr><td colspan="4" class="ranking-loading">Đang tải bảng xếp hạng...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- GỢI Ý LUYỆN TẬP -->
+            <section class="dashboard-section suggestion-section">
+                <div class="section-title suggestion-title-margin">
+                    <i class="fa-solid fa-bullseye"></i> GỢI Ý LUYỆN TẬP
+                </div>
+
+                <div class="suggestion-goal-box">
+                    <strong>Hệ số quy đổi điểm IM:</strong><br>
+                    • 🏊 <strong>Bơi:</strong> 1 km = 8 điểm <br>
+                    • 🚴 <strong>Đạp:</strong> 1 km = 0,6 điểm<br>
+                    • 🏃 <strong>Chạy:</strong> 1 km = 1,4 điểm<br>
+                    <strong>• 🏆 = 1,9 km 🏊 + 90 km 🚴 + 21,1 km 🏃</strong><br>
+                    <strong>• 🏆 = 100 điểm IM (tối đa 🏆🏆)</strong><br>
+                    <strong>• T/l tối ưu:</strong> Bơi 30% - Đạp 45% - Chạy 25% (điểm IM)<br>
+                    <strong>• Độ lệch</strong> = TBC lệch 3 môn 🏊🚴🏃<br>
+                </div>
+
+                <div class="suggestion-group">
+                    <span class="suggestion-label"><i class="fa-solid fa-chart-line"></i> Độ lệch cấu trúc môn:</span>
+                    <div id="deviationStatus" class="deviation-status-text">Đang phân tích chỉ số tập luyện...</div>
+                </div>
+
+                <div class="suggestion-group">
+                    <span class="suggestion-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Đề xuất tập luyện để cân bằng:</span>
+                    <div id="trainingSuggestion" class="training-suggestion-box">Đang cập nhật đề xuất...</div>
+                </div>
+            </section>
+
+            <div id="logoutSection" class="logout-section-wrap">
+                <button id="adminLogoutBtn" type="button" class="btn-logout">
+                    <i class="fa-solid fa-power-off"></i> Đăng xuất
+                </button>
+            </div>
+
+            <div class="bottom-spacer"></div>
+        </main>
+    </div>
+
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <nav class="bottom-nav">
+        <a href="admin.html" class="nav-item"><i class="fa-solid fa-shield-halved"></i><span>ADMIN</span></a>
+        <a href="profile.html" class="nav-item"><i class="fa-solid fa-id-badge"></i><span>Tường</span></a>
+        <a href="member.html" class="nav-item active"><i class="fa-solid fa-user"></i><span>Cá nhân</span></a>
+        <a href="ranking.html" class="nav-item"><i class="fa-solid fa-trophy"></i><span>Xếp hạng</span></a>
+        <a href="wall.html" class="nav-item"><i class="fa-solid fa-medal"></i><span>Thành tích</span></a>
+        <a href="feed.html" class="nav-item"><i class="fa-solid fa-newspaper"></i><span>Bảng tin</span></a>
+    </nav>
+
+    <!-- POPUP CHI TIẾT BUỔI TẬP -->
+    <div id="detailModal" class="modal" style="display:none">
+        <div class="modal-content">
+            <h3><i class="fa-solid fa-clipboard-list"></i> Chi tiết buổi tập</h3>
+
+            <div class="dm-field">
+                <label for="inputLevel">Mức độ:</label>
+                <select id="inputLevel">
+                    <option value="Rất dễ">Rất dễ</option>
+                    <option value="Bình thường" selected>Bình thường</option>
+                    <option value="Mệt">Mệt</option>
+                    <option value="Kiệt sức">Kiệt sức</option>
+                </select>
+            </div>
+            <div class="dm-field">
+                <label for="inputGoal">Mục tiêu:</label>
+                <input type="text" id="inputGoal" placeholder="VD: Giữ pace, tăng tốc...">
+            </div>
+            <div class="dm-field">
+                <label for="inputInjury">Chấn thương:</label>
+                <input type="text" id="inputInjury" placeholder="VD: Không / Đau gối nhẹ..." value="Không">
+            </div>
+            <div class="dm-field">
+                <label for="inputNote">Ghi chú:</label>
+                <textarea id="inputNote" placeholder="Cảm giác buổi tập, thời tiết..."></textarea>
+            </div>
+
+            <div class="dm-actions">
+                <button type="button" id="btnCancelDetail">Hủy</button>
+                <button type="button" id="btnSubmitDetail">Hoàn tất</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js" defer></script>
+    <script src="js/member.js" defer></script>
+</body>
+</html>

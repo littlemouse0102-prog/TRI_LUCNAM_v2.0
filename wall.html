@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tủ Kỷ Niệm Chương - Triathlon Lục Nam</title>
+    <link rel="icon" type="image/png" href="avatars/TRILN.png">
+    <link rel="apple-touch-icon" href="avatars/TRILN.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Triathlon Lục Nam">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/wall.css">
+    <link id="dynamic-theme-css" rel="stylesheet" href="">
+    <link id="dynamic-glass-css" rel="stylesheet" href="css/glass-transparent.css">
+
+    <script>
+        function loadThemeCss(n) {
+            var l = document.getElementById('dynamic-theme-css');
+            if (!l) { l = document.createElement('link'); l.id = 'dynamic-theme-css'; l.rel = 'stylesheet'; document.head.appendChild(l); }
+            l.href = (!n || n === 'default') ? '' : 'css/theme/' + n + '.css';
+        }
+        try { var t = localStorage.getItem('app_theme'); if (t) loadThemeCss(t); } catch (e) {}
+    </script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Tủ trưng bày cúp & huy chương (wall.js render nội dung) -->
+        <div class="achievement-cabinet">
+            <a href="member.html" class="back-btn" aria-label="Quay lại">←</a>
+            <button type="button" id="change-bg-btn" class="change-bg-btn" title="Đổi hình nền tủ">
+                <i class="fa-solid fa-image"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="admin.html" class="nav-item"><i class="fa-solid fa-shield-halved"></i><span>ADMIN</span></a>
+        <a href="profile.html" class="nav-item"><i class="fa-solid fa-id-badge"></i><span>Tường</span></a>
+        <a href="member.html" class="nav-item"><i class="fa-solid fa-user"></i><span>Cá nhân</span></a>
+        <a href="ranking.html" class="nav-item"><i class="fa-solid fa-trophy"></i><span>Xếp hạng</span></a>
+        <a href="wall.html" class="nav-item active"><i class="fa-solid fa-medal"></i><span>Thành tích</span></a>
+        <a href="feed.html" class="nav-item"><i class="fa-solid fa-newspaper"></i><span>Bảng tin</span></a>
+    </nav>
+
+    <script src="js/api.js" defer></script>
+    <script src="js/wall.js" defer></script>
+</body>
+</html>
